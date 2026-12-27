@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Don't Feed the Croc</title>
-<meta name="claude:search" content="Don't Feed the Croc is a one-finger endless arcade game for phones, in French. Hold to stick the frog's tongue to a hanging flower and swing, let go to fly, and never fall in the crocodile's lagoon. Bright illustrated jungle that changes from morning to night, perfect releases, rescue bubbles, music, flies to collect, missions and frogs to unlock. Swinging rope game, casual hyper-casual jeu mobile, jeu de grenouille.">
+<meta name="claude:search" content="Don't Feed the Croc is a one-finger endless arcade game for phones, in French, English, German, Italian, Spanish and Russian. Hold to stick the frog's tongue to a hanging flower and swing, let go to fly, and never fall in the crocodile's lagoon. Bright illustrated jungle that changes from morning to night, perfect releases, rescue bubbles, music, flies to collect, missions and frogs to unlock. Swinging rope game, casual hyper-casual jeu mobile, jeu de grenouille.">
+<meta name="description" content="Hold to swing, let go to fly. Don't fall in!"><meta property="og:type" content="website"><meta property="og:title" content="Don't Feed the Croc"><meta property="og:description" content="Hold to swing, let go to fly. Don't fall in! 🐸🐊"><meta property="og:url" content="https://aki1246.github.io/dont-feed-the-croc/"><meta property="og:image" content="https://aki1246.github.io/dont-feed-the-croc/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Don't Feed">
@@ -22,6 +23,8 @@ h1,h2,#score,.num{font-family:"Titan One",Nunito,sans-serif;font-weight:400;marg
 #snd{position:fixed;right:16px;top:calc(12px + var(--st));z-index:5}#set,#how2,#mp{z-index:6}
 #inst{position:absolute;top:calc(12px + var(--st));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px}#inst img{border-radius:9px}#how2 img{border-radius:22px}#how2 ol{text-align:left;margin:12px 0;padding-left:24px}#how2 li{margin:8px 0}#alt{font-size:15px;margin-bottom:14px!important}
 .sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;background:#d8f0d2;margin:12px 0;padding:8px 16px;font-size:18px}
+label.sw{border-radius:18px;font-weight:900;margin:12px 0 18px}#lng{font:900 17px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:14px;min-height:46px;padding:6px 12px;max-width:60%}
+html[lang=ru] h2,html[lang=ru] .num{font-family:Nunito,sans-serif;font-weight:900}#foot button{font-size:15px;line-height:1.15}
 .sw i{width:58px;height:34px;border-radius:17px;background:#0c3b3a40;position:relative;transition:background .15s}.sw i::after{content:'';position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:13px;background:#fff;transition:transform .15s}
 .sw[aria-checked=true] i{background:var(--pink)}.sw[aria-checked=true] i::after{transform:translateX(24px)}
 #home{position:fixed;left:0;right:0;top:0;height:var(--h,100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;text-align:center;padding:calc(64px + var(--st)) 20px calc(18px + var(--sb))}
@@ -63,20 +66,21 @@ button{transition:transform .09s}button:active{transform:scale(.93)}#inst:active
 <canvas id="c" role="img" aria-label="Jeu : une grenouille se balance de fleur en fleur au-dessus d'un lagon"></canvas>
 <div id="hud"><div id="flies"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><ellipse cx="6" cy="5" rx="5.5" ry="3.6" fill="#cfeff5" transform="rotate(28 6 5)"/><ellipse cx="14" cy="5" rx="5.5" ry="3.6" fill="#cfeff5" transform="rotate(-28 14 5)"/><ellipse cx="10" cy="11" rx="5" ry="6" fill="#ffd23e"/></svg><span id="fl">0</span></div><div id="score" hidden>0</div></div>
 <button id="snd" aria-label="Réglages"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
-<div id="home"><button id="inst" hidden><img src="icon-180.png" alt="" width="34" height="34">Installer</button><h1 aria-label="Don't Feed the Croc"><span>Don't Feed</span><span>the Croc</span></h1><p id="how">Garde le doigt appuyé pour t'accrocher. Lâche pour t'envoler.</p>
-<div id="foot"><button id="misB">Missions : <span id="mc">0</span> réussies</button><button id="shopB">Grenouilles</button></div></div>
-<div class="wrap" id="over" hidden><div class="card"><h2 id="ot"></h2><div class="num" id="os"></div><p id="ob"></p><div class="mis" id="mis2"></div><button class="go" id="again">Rejouer</button><div class="two"><button id="shopO">Grenouilles</button></div></div></div>
-<div class="wrap" id="shop" hidden><div class="card"><h2>Grenouilles</h2><p>Tu as <span id="sf"></span> mouches</p><div id="grid"></div><button class="go" id="close">Retour</button></div></div>
-<div class="wrap" id="mp" hidden><div class="card"><h2>Missions</h2><div class="mis" id="mis1"></div><button class="go" id="misX">Fermer</button></div></div>
-<div class="wrap" id="set" hidden><div class="card"><h2>Réglages</h2>
-<button class="sw" id="swS" role="switch"><span>Sons du jeu</span><i></i></button>
-<button class="sw" id="swM" role="switch"><span>Musique</span><i></i></button>
-<button class="sw" id="swV" role="switch" hidden><span>Vibrations</span><i></i></button>
-<button class="go" id="setX">Fermer</button><p id="ver">Version 12</p></div></div>
-<div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="Icône du jeu" width="96" height="96"><h2>Installer le jeu</h2>
-<ol id="stp"></ol><p id="alt"></p><button class="go" id="instX">Fermer</button></div></div>
+<div id="home"><button id="inst" hidden><img src="icon-180.png" alt="" width="34" height="34"><span data-t="inst"></span></button><h1 aria-label="Don't Feed the Croc"><span>Don't Feed</span><span>the Croc</span></h1><p id="how" data-t="how"></p>
+<div id="foot"><button id="misB"></button><button id="shopB" data-t="frogs"></button></div></div>
+<div class="wrap" id="over" hidden><div class="card"><h2 id="ot"></h2><div class="num" id="os"></div><p id="ob"></p><div class="mis" id="mis2"></div><button class="go" id="again" data-t="again"></button><div class="two"><button id="shopO" data-t="frogs"></button></div></div></div>
+<div class="wrap" id="shop" hidden><div class="card"><h2 data-t="frogs"></h2><p id="sf"></p><div id="grid"></div><button class="go" id="close" data-t="back"></button></div></div>
+<div class="wrap" id="mp" hidden><div class="card"><h2 data-t="mis"></h2><div class="mis" id="mis1"></div><button class="go" id="misX" data-t="close"></button></div></div>
+<div class="wrap" id="set" hidden><div class="card"><h2 data-t="set"></h2>
+<button class="sw" id="swS" role="switch"><span data-t="sfx"></span><i></i></button>
+<button class="sw" id="swM" role="switch"><span data-t="mus"></span><i></i></button>
+<button class="sw" id="swV" role="switch" hidden><span data-t="vib"></span><i></i></button>
+<label class="sw"><span data-t="lang"></span><select id="lng"></select></label>
+<button class="go" id="setX" data-t="close"></button><p id="ver">Version 13</p></div></div>
+<div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="" width="96" height="96"><h2 data-t="inst2"></h2>
+<ol id="stp"></ol><p id="alt"></p><button class="go" id="instX" data-t="close"></button></div></div>
 <div id="probe" style="position:fixed;visibility:hidden;width:0;height:var(--st)"></div>
-<div id="pause" hidden><span>Pause. Touche pour continuer</span></div>
+<div id="pause" hidden><span data-t="pause"></span></div>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');
@@ -86,17 +90,109 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const {sin,cos,min,max,abs,hypot,PI,random,floor,atan2}=Math;
 const rnd=(a,b)=>a+random()*(b-a),clamp=(v,a,b)=>max(a,min(b,v)),hash=i=>{const s=sin(i*127.1+11.7)*43758.5453;return s-floor(s)};
 
+/* textes : français, anglais, allemand, italien, espagnol, russe. # = nombre */
+const LANGS=[['fr','Français'],['en','English'],['de','Deutsch'],['it','Italiano'],['es','Español'],['ru','Русский']];
+const WORDS={
+"how":["Garde le doigt appuyé pour t'accrocher. Lâche pour t'envoler.", "Hold your finger down to hang on. Let go to fly.", "Halte den Finger gedrückt, um dich festzuhalten. Lass los, um zu fliegen.", "Tieni premuto il dito per agganciarti. Lascia per volare.", "Mantén el dedo pulsado para engancharte. Suelta para volar.", "Держи палец на экране, чтобы зацепиться. Отпусти, чтобы лететь."],
+"misn":["Missions : # réussies", "Missions: # done", "Missionen: # geschafft", "Missioni: # riuscite", "Misiones: # logradas", "Задания: готово #"],
+"frogs":["Grenouilles", "Frogs", "Frösche", "Rane", "Ranas", "Лягушки"],
+"again":["Rejouer", "Play again", "Nochmal", "Rigioca", "Jugar otra vez", "Ещё раз"],
+"have":["Tes mouches : #", "Your flies: #", "Deine Fliegen: #", "Le tue mosche: #", "Tus moscas: #", "Твои мухи: #"],
+"back":["Retour", "Back", "Zurück", "Indietro", "Volver", "Назад"],
+"mis":["Missions", "Missions", "Missionen", "Missioni", "Misiones", "Задания"],
+"close":["Fermer", "Close", "Schließen", "Chiudi", "Cerrar", "Закрыть"],
+"set":["Réglages", "Settings", "Einstellungen", "Impostazioni", "Ajustes", "Настройки"],
+"sfx":["Sons du jeu", "Game sounds", "Spielgeräusche", "Suoni del gioco", "Sonidos del juego", "Звуки игры"],
+"mus":["Musique", "Music", "Musik", "Musica", "Música", "Музыка"],
+"vib":["Vibrations", "Vibration", "Vibration", "Vibrazione", "Vibración", "Вибрация"],
+"lang":["Langue", "Language", "Sprache", "Lingua", "Idioma", "Язык"],
+"inst":["Installer", "Install", "Installieren", "Installa", "Instalar", "Установить"],
+"inst2":["Installer le jeu", "Install the game", "Spiel installieren", "Installa il gioco", "Instalar el juego", "Установить игру"],
+"i1":["Touche <b>Partager</b>, le carré avec une flèche vers le haut. Il est parfois dans le menu <b>•••</b>.", "Tap <b>Share</b>, the square with an arrow pointing up. It may be in the <b>•••</b> menu.", "Tippe auf <b>Teilen</b>, das Quadrat mit dem Pfeil nach oben. Manchmal ist es im Menü <b>•••</b>.", "Tocca <b>Condividi</b>, il quadrato con la freccia in su. A volte è nel menu <b>•••</b>.", "Toca <b>Compartir</b>, el cuadrado con una flecha hacia arriba. A veces está en el menú <b>•••</b>.", "Нажми <b>Поделиться</b>: квадрат со стрелкой вверх. Иногда он в меню <b>•••</b>."],
+"i2":["Descends et touche <b>Sur l'écran d'accueil</b>.", "Scroll down and tap <b>Add to Home Screen</b>.", "Scrolle nach unten und tippe auf <b>Zum Home-Bildschirm</b>.", "Scorri in basso e tocca <b>Aggiungi alla schermata Home</b>.", "Baja y toca <b>Añadir a pantalla de inicio</b>.", "Прокрути вниз и нажми <b>На экран «Домой»</b>."],
+"i3":["Touche <b>Ajouter</b>.", "Tap <b>Add</b>.", "Tippe auf <b>Hinzufügen</b>.", "Tocca <b>Aggiungi</b>.", "Toca <b>Añadir</b>.", "Нажми <b>Добавить</b>."],
+"i4":["Tu ne vois pas ce choix ? Ouvre cette page dans Safari.", "Don't see this option? Open this page in Safari.", "Nicht zu sehen? Öffne diese Seite in Safari.", "Non vedi questa opzione? Apri la pagina in Safari.", "¿No ves esta opción? Abre esta página en Safari.", "Нет такого пункта? Открой эту страницу в Safari."],
+"a1":["Ouvre le menu du navigateur.", "Open the browser menu.", "Öffne das Browser-Menü.", "Apri il menu del browser.", "Abre el menú del navegador.", "Открой меню браузера."],
+"a2":["Choisis <b>Installer</b> ou <b>Ajouter à l'écran d'accueil</b>.", "Choose <b>Install</b> or <b>Add to Home screen</b>.", "Wähle <b>Installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>.", "Scegli <b>Installa</b> o <b>Aggiungi a schermata Home</b>.", "Elige <b>Instalar</b> o <b>Añadir a pantalla de inicio</b>.", "Выбери <b>Установить</b> или <b>Добавить на главный экран</b>."],
+"pause":["Pause. Touche pour continuer", "Paused. Tap to continue", "Pause. Tippe zum Weiterspielen", "Pausa. Tocca per continuare", "Pausa. Toca para seguir", "Пауза. Нажми, чтобы продолжить"],
+"scene":["Jeu : une grenouille se balance de fleur en fleur au-dessus d'un lagon", "Game: a frog swings from flower to flower above a lagoon", "Spiel: Ein Frosch schwingt über einer Lagune von Blume zu Blume", "Gioco: una rana si dondola di fiore in fiore sopra una laguna", "Juego: una rana se balancea de flor en flor sobre una laguna", "Игра: лягушка качается с цветка на цветок над лагуной"],
+"sjump":["Super saut ! +1", "Super jump! +1", "Supersprung! +1", "Super salto! +1", "¡Supersalto! +1", "Суперпрыжок! +1"],
+"beat":["Record battu !", "New record!", "Rekord gebrochen!", "Record battuto!", "¡Récord batido!", "Рекорд побит!"],
+"perfect":["Parfait !", "Perfect!", "Perfekt!", "Perfetto!", "¡Perfecto!", "Отлично!"],
+"perfectn":["Parfait x#", "Perfect x#", "Perfekt x#", "Perfetto x#", "Perfecto x#", "Отлично x#"],
+"x2":["Mouches x2 !", "Flies x2!", "Fliegen x2!", "Mosche x2!", "¡Moscas x2!", "Мухи x2!"],
+"crack":["Crac !", "Snap!", "Knack!", "Crac!", "¡Crac!", "Хрусь!"],
+"phew":["Ouf !", "Phew!", "Puh!", "Fiuu!", "¡Uf!", "Фух!"],
+"saved":["Sauvé !", "Saved!", "Gerettet!", "Salva!", "¡Salvada!", "Спасена!"],
+"bubble":["Bulle de secours", "Rescue bubble", "Rettungsblase", "Bolla salvavita", "Burbuja salvavidas", "Спасательный пузырь"],
+"ouch":["Aïe !", "Ouch!", "Aua!", "Ahi!", "¡Ay!", "Ай!"],
+"splash":["Plouf !", "Splash!", "Platsch!", "Splash!", "¡Plof!", "Плюх!"],
+"go":["C'est parti !", "Let's go!", "Los geht's!", "Si parte!", "¡Vamos!", "Поехали!"],
+"mdone":["Mission réussie !", "Mission complete!", "Mission geschafft!", "Missione riuscita!", "¡Misión cumplida!", "Задание выполнено!"],
+"w0":["Le matin", "Morning", "Morgen", "Mattina", "La mañana", "Утро"],
+"w1":["Le coucher du soleil", "Sunset", "Sonnenuntergang", "Tramonto", "El atardecer", "Закат"],
+"w2":["La nuit", "Night", "Nacht", "Notte", "La noche", "Ночь"],
+"w3":["L'aube", "Dawn", "Morgengrauen", "Alba", "El amanecer", "Рассвет"],
+"press":["Appuie !", "Press!", "Drücken!", "Premi!", "¡Pulsa!", "Жми!"],
+"hold":["Garde appuyé", "Keep holding", "Festhalten", "Tieni premuto", "Mantén pulsado", "Держи"],
+"release":["Lâche !", "Let go!", "Loslassen!", "Lascia!", "¡Suelta!", "Отпускай!"],
+"flag":["Record !", "Record!", "Rekord!", "Record!", "¡Récord!", "Рекорд!"],
+"newrec":["Nouveau record !", "New record!", "Neuer Rekord!", "Nuovo record!", "¡Nuevo récord!", "Новый рекорд!"],
+"almost":["Presque !", "So close!", "Knapp!", "Quasi!", "¡Casi!", "Почти!"],
+"eaten":["Croqué !", "Chomped!", "Geschnappt!", "Mangiata!", "¡Ñam!", "Съели!"],
+"rec":["Record : #", "Best: #", "Rekord: #", "Record: #", "Récord: #", "Рекорд: #"],
+"fl":["Mouches : #", "Flies: #", "Fliegen: #", "Mosche: #", "Moscas: #", "Мухи: #"],
+"pf":["Parfaits : #", "Perfect: #", "Perfekt: #", "Perfetti: #", "Perfectos: #", "Отлично: #"],
+"ok":["Réussie", "Done", "Geschafft", "Fatta", "Lograda", "Готово"],
+"day":["Défi du jour : ", "Daily challenge: ", "Tagesaufgabe: ", "Sfida del giorno: ", "Reto del día: ", "Задание дня: "],
+"won":["Missions : +# mouches", "Missions: +# flies", "Missionen: +# Fliegen", "Missioni: +# mosche", "Misiones: +# moscas", "Задания: +# мух"],
+"chosen":["Choisie", "Selected", "Ausgewählt", "Scelta", "Elegida", "Выбрана"],
+"choose":["Choisir", "Select", "Auswählen", "Scegli", "Elegir", "Выбрать"],
+"buy":["Acheter : # mouches", "Buy: # flies", "Kaufen: # Fliegen", "Compra: # mosche", "Comprar: # moscas", "Купить: # мух"],
+"need":["Encore # mouches", "# more flies", "Noch # Fliegen", "Ancora # mosche", "Faltan # moscas", "Ещё # мух"],
+"score":["Atteins la fleur #", "Reach flower #", "Erreiche Blume #", "Raggiungi il fiore #", "Llega a la flor #", "Доберись до цветка #"],
+"flies":["Gagne # mouches en une partie", "Earn # flies in one game", "Sammle # Fliegen in einem Spiel", "Guadagna # mosche in una partita", "Gana # moscas en una partida", "Мухи за одну игру: #"],
+"pads":["Rebondis # fois en une partie", "Bounce # times in one game", "Pralle # Mal in einem Spiel ab", "Rimbalza # volte in una partita", "Rebota # veces en una partida", "Отскоки за одну игру: #"],
+"pads1":["Rebondis sur un nénuphar", "Bounce on a lily pad", "Pralle von einem Seerosenblatt ab", "Rimbalza su una ninfea", "Rebota en un nenúfar", "Отскочи от кувшинки"],
+"skip":["Saute # fleurs en une partie", "Skip # flowers in one game", "Überspringe # Blumen in einem Spiel", "Salta # fiori in una partita", "Sáltate # flores en una partida", "Пропущенные цветы за игру: #"],
+"skip1":["Saute par-dessus une fleur", "Skip a flower", "Überspringe eine Blume", "Salta un fiore", "Sáltate una flor", "Перепрыгни через цветок"],
+"perf":["Fais # lâchers parfaits en une partie", "Make # perfect releases in one game", "Schaffe # perfekte Absprünge in einem Spiel", "Fai # lanci perfetti in una partita", "Haz # sueltas perfectas en una partida", "Отличные прыжки за игру: #"],
+"ser":["Fais # parfaits de suite", "Make # perfects in a row", "Schaffe # perfekte in Folge", "Fai # perfetti di fila", "Haz # perfectas seguidas", "Отличные прыжки подряд: #"],
+"save":["Sois sauvé # fois par une bulle en une partie", "Get saved by a bubble # times in one game", "Lass dich in einem Spiel # Mal von einer Blase retten", "Fatti salvare # volte da una bolla in una partita", "Sálvate # veces con una burbuja en una partida", "Спасения пузырём за игру: #"],
+"save1":["Sois sauvé par une bulle", "Get saved by a bubble", "Lass dich von einer Blase retten", "Fatti salvare da una bolla", "Sálvate con una burbuja", "Спасись с помощью пузыря"],
+"tscore":["Traverse # fleurs en tout", "Pass # flowers in total", "Schaffe insgesamt # Blumen", "Supera # fiori in totale", "Pasa # flores en total", "Всего цветов: #"],
+"tflies":["Gagne # mouches en tout", "Earn # flies in total", "Sammle insgesamt # Fliegen", "Guadagna # mosche in totale", "Gana # moscas en total", "Всего мух: #"],
+"truns":["Joue # parties", "Play # games", "Spiele # Runden", "Gioca # partite", "Juega # partidas", "Сыграно игр: #"],
+"tperf":["Fais # parfaits en tout", "Make # perfects in total", "Schaffe insgesamt # perfekte", "Fai # perfetti in totale", "Haz # perfectas en total", "Всего отличных прыжков: #"],
+"tpads":["Rebondis # fois en tout", "Bounce # times in total", "Pralle insgesamt # Mal ab", "Rimbalza # volte in totale", "Rebota # veces en total", "Всего отскоков: #"],
+"tskip":["Saute # fleurs en tout", "Skip # flowers in total", "Überspringe insgesamt # Blumen", "Salta # fiori in totale", "Sáltate # flores en total", "Всего пропущено цветов: #"],
+"n1":["Fraise", "Strawberry", "Erdbeere", "Fragola", "Fresa", "Клубника"],
+"n2":["Ninja", "Ninja", "Ninja", "Ninja", "Ninja", "Ниндзя"],
+"n3":["Abeille", "Bee", "Biene", "Ape", "Abeja", "Пчела"],
+"n4":["Pirate", "Pirate", "Pirat", "Pirata", "Pirata", "Пират"],
+"n5":["Reine", "Queen", "Königin", "Regina", "Reina", "Королева"],
+"n6":["Panda", "Panda", "Panda", "Panda", "Panda", "Панда"],
+"n7":["Robot", "Robot", "Roboter", "Robot", "Robot", "Робот"],
+"n8":["Sorcier", "Wizard", "Zauberer", "Mago", "Mago", "Волшебник"],
+"n9":["Dragon", "Dragon", "Drache", "Drago", "Dragón", "Дракон"],
+"n0":["Gloup", "Gloup", "Gloup", "Gloup", "Gloup", "Глюп"]};
+let li=1;
+const tx=(k,n)=>WORDS[k][li].replace('#',n);
+const ft=z=>li===5?`900 ${z}px Nunito,sans-serif`:`${z}px "Titan One",Nunito,sans-serif`; /* Titan One n'a pas de cyrillique */
+
 /* ---------- sauvegarde ---------- */
 const KEY='gloup1';
-let save={best:0,flies:0,runs:0,skin:0,own:[0],mis:0,misP:0,sfx:true,mus:true,vib:true,slots:null,next:0,day:0};
+let save={best:0,flies:0,runs:0,skin:0,own:[0],mis:0,misP:0,sfx:true,mus:true,vib:true,slots:null,next:0,day:0,lang:''};
 const load=d=>{if(!d||typeof d!=='object')return;const {mute,...o}=d;if(mute&&!('sfx' in o))o.sfx=o.mus=false;save={...save,...o}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
 /* application iPhone : sauvegarde de secours et vibrations passent par le téléphone */
 const app=window.webkit?.messageHandlers?.croc;
 if(app)try{load(JSON.parse(window.crocSave||'null'))}catch{}
 const store=()=>{const j=JSON.stringify(save);try{localStorage.setItem(KEY,j)}catch{}app?.postMessage({save:j})};
-const VIB={light:12,medium:22,heavy:45,success:[15,50,25]},canVib=!!app||!!navigator.vibrate&&matchMedia('(pointer:coarse)').matches;
-const buzz=k=>{if(!save.vib||!canVib)return;if(app)app.postMessage({buzz:k});else try{navigator.vibrate(VIB[k])}catch{}};
+const VIB={light:12,medium:22,heavy:45,success:[15,50,25]},iosWeb=!app&&/iPhone/.test(navigator.userAgent),canVib=!!app||iosWeb||!!navigator.vibrate&&matchMedia('(pointer:coarse)').matches;
+let tic=null;
+if(iosWeb){tic=document.createElement('label');tic.setAttribute('aria-hidden','true');tic.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';tic.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(tic)}
+const buzz=k=>{if(!save.vib||!canVib)return;if(app)app.postMessage({buzz:k});else if(tic)tic.click();else try{navigator.vibrate(VIB[k])}catch{}};
 
 /* ---------- réglages ---------- */
 const WATER=880,G=1350,BITE=.72,VMAX=800;
@@ -112,9 +208,7 @@ const SKINS=[
  {n:'Sorcier',c:1000,b:'#4fc9b0',d:'#24806f',l:'#dcfff6',k:'#ff9e80',hat:'magic'},
  {n:'Dragon',c:1500,b:'#e8442e',d:'#9c1f1a',l:'#ffd98a',k:'#ffb347',hat:'dragon'}];
 /* missions : l'ordre sert aux sauvegardes, ajouter seulement à la fin. Un type en t… se cumule sur plusieurs parties. */
-const TXT={score:n=>`Atteins la fleur ${n}`,flies:n=>`Gagne ${n} mouches en une partie`,pads:n=>n>1?`Rebondis ${n} fois en une partie`:'Rebondis sur un nénuphar',skip:n=>n>1?`Saute ${n} fleurs en une partie`:'Saute par-dessus une fleur',
- perf:n=>`Fais ${n} lâchers parfaits en une partie`,ser:n=>`Fais ${n} parfaits de suite`,save:n=>n>1?`Sois sauvé ${n} fois par une bulle en une partie`:'Sois sauvé par une bulle',
- tscore:n=>`Traverse ${n} fleurs en tout`,tflies:n=>`Gagne ${n} mouches en tout`,truns:n=>`Joue ${n} parties`,tperf:n=>`Fais ${n} parfaits en tout`,tpads:n=>`Rebondis ${n} fois en tout`,tskip:n=>`Saute ${n} fleurs en tout`};
+const goal=(k,n)=>tx(n===1&&WORDS[k+1]?k+1:k,n);
 const MIS=('score 5,flies 3,pads 1,skip 1,score 12,flies 8,skip 3,score 22,pads 3,flies 15,score 35,skip 6,score 50,perf 5,perf 15,score 80,'+
  'truns 10,ser 3,tscore 150,save 1,tperf 30,tflies 40,score 28,ser 5,tpads 12,tskip 20,perf 10,truns 25,tscore 400,flies 12,'+
  'pads 4,ser 7,score 42,tperf 80,save 2,tflies 100,skip 10,truns 50,tscore 800,perf 20,'+
@@ -156,7 +250,7 @@ const daily=()=>DAY[today()%DAY.length];
 /* message en pleine partie dès qu'une mission est remplie */
 function check(){
   const l=slots().map(q=>[q.i,...mission(q.i),q.p]);if(save.day!==today())l.push(['jour',...daily(),0]);
-  for(const [id,k,n,p] of l)if(!run.told[id]&&got(k,p)>=n){run.told[id]=1;say('Mission réussie !',fr.x,fr.y-105,1);snd.win()}
+  for(const [id,k,n,p] of l)if(!run.told[id]&&got(k,p)>=n){run.told[id]=1;say(tx('mdone'),fr.x,fr.y-105,1);snd.win()}
 }
 function reset(){
   F=[];flies=[];wasps=[];pads=[];bubbles=[];streak=0;parts=[];texts=[];trail=[];score=0;cam=0;camY=0;deadT=0;
@@ -247,10 +341,10 @@ function stick(f){
   fr.v=clamp(max(hypot(fr.vx,fr.vy)*.98,430),0,VMAX);mode='hang';armed=false;
   if(f.i>score){
     const sk=f.i-score-1;score=f.i;run.score=score;
-    if(sk>0&&score>1){run.skip+=sk;gain(1);say('Super saut ! +1',f.x,f.y-70,1)}
+    if(sk>0&&score>1){run.skip+=sk;gain(1);say(tx('sjump'),f.x,f.y-70,1)}
     $('score').textContent=score;bump('score');
-    if(stageBest>0&&score===stageBest+1){say('Record battu !',f.x,f.y-110,1);snd.win();burst(f.x,f.y,26,'#ffd23e',420)}
-    const w=floor((score-3)/16);if(w>(run.when||0)){run.when=w;say(WHEN[w%4],f.x+60,f.y+150,1)}
+    if(stageBest>0&&score===stageBest+1){say(tx('beat'),f.x,f.y-110,1);snd.win();burst(f.x,f.y,26,'#ffd23e',420)}
+    const w=floor((score-3)/16);if(w>(run.when||0)){run.when=w;say(tx('w'+w%4),f.x+60,f.y+150,1)}
     while(F.length<score+9)gen();
   }
   burst(f.x,f.y,7,'#fff',170);snd.stick();buzz('light');
@@ -260,18 +354,18 @@ function gain(n){bump('flies');run.flies+=n;save.flies+=n;$('fl').textContent=sa
 const sweet=()=>mode==='hang'&&fr.v>0&&fr.th>.6&&fr.th<1;
 function letGo(boost=1){
   const f=fr.f;if(!f)return;f.used=true;fr.f=null;
-  const ok=boost===1&&sweet();if(ok){streak++;run.perf++;run.ser=max(run.ser,streak);burst(fr.x,fr.y,8,'#ffd23e',240);texts=texts.filter(x=>x.big);say(streak===5?'Mouches x2 !':streak>1?'Parfait x'+streak:'Parfait !',fr.x,fr.y-62,streak===5);snd.perf();buzz('medium')}else streak=0;
+  const ok=boost===1&&sweet();if(ok){streak++;run.perf++;run.ser=max(run.ser,streak);burst(fr.x,fr.y,8,'#ffd23e',240);texts=texts.filter(x=>x.big);say(streak===5?tx('x2'):streak>1?tx('perfectn',streak):tx('perfect'),fr.x,fr.y-62,streak===5);snd.perf();buzz('medium')}else streak=0;
   const v=fr.v*boost*(ok?1.07:1);fr.vx=cos(fr.th)*v;fr.vy=-sin(fr.th)*v-(fr.v>0?70:0);fr.sq=1;mode='fly';snd.fly();
 }
 function press(){
   if(paused){paused=false;$('pause').hidden=true;return}
-  if(mode==='idle'){if(!$('home').hidden)say("C'est parti !",fr.x+90,470,1);intro=9;mode='fly';burst(0,640,10,'#fff',220,80);fr.vx=230;fr.vy=-560;fr.sq=1;$('home').classList.add('bye');setTimeout(()=>{if(mode!=='idle')$('home').hidden=true},230);$('score').hidden=false;$('score').textContent=0;$('snd').hidden=true;snd.start();snd.fly()}
+  if(mode==='idle'){if(!$('home').hidden)say(tx('go'),fr.x+90,470,1);intro=9;mode='fly';burst(0,640,10,'#fff',220,80);fr.vx=230;fr.vy=-560;fr.sq=1;$('home').classList.add('bye');setTimeout(()=>{if(mode!=='idle')$('home').hidden=true},230);$('score').hidden=false;$('score').textContent=0;$('snd').hidden=true;snd.start();snd.fly()}
   hold=true;armed=true;
 }
 function lift(){hold=false;armed=false;if(mode==='hang')letGo()}
 function pop(){fr.shield=false;fr.safe=.8;fr.sq=1;burst(fr.x,fr.y,16,'#c9f6ff',320);snd.pad()}
 function die(){
-  mode='dead';deadT=0;fr.vx=0;fr.vy=0;shake=calm?0:9;snd.splash();buzz('medium');burst(fr.x,WATER,30,'#e8fffb',330,430);burst(fr.x,WATER,14,P[5],220,300);say('Plouf !',fr.x,WATER-130,1);
+  mode='dead';deadT=0;fr.vx=0;fr.vy=0;shake=calm?0:9;snd.splash();buzz('medium');burst(fr.x,WATER,30,'#e8fffb',330,430);burst(fr.x,WATER,14,P[5],220,300);say(tx('splash'),fr.x,WATER-130,1);
   save.runs++;save.best=max(save.best,score);
 }
 function step(dt){
@@ -289,8 +383,8 @@ function step(dt){
     fr.vy+=G*dt;fr.vx*=1-.05*dt;fr.x+=fr.vx*dt;fr.y+=fr.vy*dt;
     fr.rot+=((fr.stun?fr.rot+1:clamp(atan2(fr.vy,max(120,fr.vx))*.55,-.7,.7))-fr.rot)*min(1,dt*9);
     if(hold&&armed&&!fr.stun){const f=target();if(f)stick(f)}
-    if(fr.vy>0&&fr.y>WATER-22&&!fr.stun)for(const p of pads)if(!p.hit&&abs(p.x-fr.x)<66){p.hit=.001;fr.y=WATER-24;fr.vy=-870;fr.vx=max(fr.vx,280);fr.sq=1;run.pads++;snd.pad();buzz('medium');burst(fr.x,WATER,10,'#e8fffb',260,120);say('Ouf !',fr.x,WATER-90);break}
-    if(fr.y>WATER-10&&fr.shield){pop();fr.stun=false;fr.y=WATER-24;fr.vy=-900;fr.vx=max(fr.vx,280);run.save++;say('Sauvé !',fr.x,WATER-90,1)}
+    if(fr.vy>0&&fr.y>WATER-22&&!fr.stun)for(const p of pads)if(!p.hit&&abs(p.x-fr.x)<66){p.hit=.001;fr.y=WATER-24;fr.vy=-870;fr.vx=max(fr.vx,280);fr.sq=1;run.pads++;snd.pad();buzz('medium');burst(fr.x,WATER,10,'#e8fffb',260,120);say(tx('phew'),fr.x,WATER-90);break}
+    if(fr.y>WATER-10&&fr.shield){pop();fr.stun=false;fr.y=WATER-24;fr.vy=-900;fr.vx=max(fr.vx,280);run.save++;say(tx('saved'),fr.x,WATER-90,1)}
     if(fr.y>WATER+14)die();
   }else if(mode==='hang'){
     const f=fr.f;fr.tg+=dt;f.t+=dt;
@@ -300,7 +394,7 @@ function step(dt){
     fr.x=f.x+sin(fr.th)*fr.L;fr.y=f.y+cos(fr.th)*fr.L;
     fr.vx=cos(fr.th)*fr.v;fr.vy=-sin(fr.th)*fr.v;
     fr.rot+=(clamp(-fr.th*.8,-1.2,1.2)-fr.rot)*min(1,dt*12);
-    if(f.t>life(f)){burst(f.x,f.y,12,HUE[f.hue][0]);say('Crac !',f.x,f.y-50);letGo(.8)}
+    if(f.t>life(f)){burst(f.x,f.y,12,HUE[f.hue][0]);say(tx('crack'),f.x,f.y-50);letGo(.8)}
   }else if(mode==='dead'){
     const was=deadT;deadT+=dt;croc.x+=(fr.x-croc.x)*min(1,dt*9);
     fr.rot+=(-.25-fr.rot)*min(1,dt*6);fr.y=deadT<BITE?WATER+6+34*sin(min(1,deadT/.42)*PI)-8*sin(max(0,deadT-.42)*9):fr.y+70*dt;
@@ -311,13 +405,13 @@ function step(dt){
     if(tick++%30===0)check();
     for(const b of flies)if(!b.got&&hypot(b.x-fr.x,b.y-fr.y)<52){b.got=1;gain(streak>4?2:1);snd.eat();burst(b.x,b.y,5,'#ffd23e',150)}
     fr.safe=max(0,fr.safe-dt);
-    for(const b of bubbles)if(!b.got&&!fr.shield&&hypot(b.x-fr.x,b.y-fr.y)<62){b.got=1;fr.shield=true;snd.shield();say('Bulle de secours',b.x,b.y-50)}
-    if(!fr.stun&&!fr.safe)for(const w of wasps)if(hypot(w.x-fr.x,w.y-fr.y)<40){if(fr.shield){pop();break}if(mode==='hang'){fr.f.used=true;fr.f=null}mode='fly';fr.stun=true;fr.vx*=.3;fr.vy=-320;snd.hit();buzz('heavy');shake=calm?0:10;say('Aïe !',fr.x,fr.y-60,1);break}
+    for(const b of bubbles)if(!b.got&&!fr.shield&&hypot(b.x-fr.x,b.y-fr.y)<62){b.got=1;fr.shield=true;snd.shield();say(tx('bubble'),b.x,b.y-50)}
+    if(!fr.stun&&!fr.safe)for(const w of wasps)if(hypot(w.x-fr.x,w.y-fr.y)<40){if(fr.shield){pop();break}if(mode==='hang'){fr.f.used=true;fr.f=null}mode='fly';fr.stun=true;fr.vx*=.3;fr.vy=-320;snd.hit();buzz('heavy');shake=calm?0:10;say(tx('ouch'),fr.x,fr.y-60,1);break}
     trail.push({x:fr.x,y:fr.y});if(trail.length>34)trail.shift();
   }
   if(mode!=='dead')croc.x+=clamp(fr.x-20-croc.x,-1,1)*min(abs(fr.x-20-croc.x)*6,1100)*dt;
   croc.snap=max(0,croc.snap-dt*.9);
-  const lead=min(VW*.3,280),tx=fr.x-lead;cam+=(tx-cam)*min(1,dt*7);if(mode==='idle')cam=tx;
+  const lead=min(VW*.3,280),aim=fr.x-lead;cam+=(aim-cam)*min(1,dt*7);if(mode==='idle')cam=aim;
   camY+=(min(0,fr.y-190)-camY)*min(1,dt*6);
   const want=(score/16);pal+=clamp(want-pal,-.12*dt,.12*dt)+(want<pal-.5?want-pal:0);
 }
@@ -355,7 +449,6 @@ function back(top){
     leaf(x,WATER+10,h,-PI/2+(hash(i+20)-.5)*.6,P[4],.13);leaf(x+12,WATER+10,h*.7,-PI/2+.4,P[4],.15);
     if(hash(i+33)>.6){g.strokeStyle=P[4];g.lineWidth=4;g.beginPath();g.moveTo(x-8,WATER);g.lineTo(x-10,WATER-h-24);g.stroke();el(x-10,WATER-h-34,7,20)}}
 }
-const WHEN=['Le matin','Le coucher du soleil','La nuit','L\'aube'];
 function life2(){
   if(calm)return;const a=floor(pal+.15)%4;
   if(a!==2)for(let i=0;i<3;i++){const x=((i*260+t*(26+i*7)-cam*.18)%(VW+240)+VW+240)%(VW+240)-120,y=250+i*62+sin(t*.8+i*2)*16,w=sin(t*7+i)*9;g.strokeStyle=P[4];g.globalAlpha=.5;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(x-16,y-w);g.quadraticCurveTo(x-6,y-6,x,y);g.quadraticCurveTo(x+6,y-6,x+16,y-w);g.stroke()}
@@ -387,7 +480,7 @@ function drawFlower(f,top,tgt){
   g.save();g.translate(f.x,f.y);g.scale(sc,sc);g.rotate(sin(t+f.ph)*.08);
   for(let k=0;k<left;k++){g.save();g.rotate(k*PI*2/5);g.fillStyle=c[1];el(2,-21,15,18);g.fillStyle=c[0];el(0,-21,14,17);g.fillStyle='#ffffff55';el(-4,-26,4,8,.3);g.restore()}
   g.fillStyle=c[1];el(0,0,11,11);g.fillStyle=c[2];el(-1,-1,7.5,7.5);g.restore();
-  if(f.i===stageBest+1&&stageBest>0&&score<=stageBest){g.fillStyle='#ffd23e';g.beginPath();g.roundRect(f.x-46,f.y+44,92,28,14);g.fill();g.fillStyle='#0c3b3a';g.font='900 17px Nunito,sans-serif';g.textAlign='center';g.fillText('Record !',f.x,f.y+64)}
+  if(f.i===stageBest+1&&stageBest>0&&score<=stageBest){g.fillStyle='#ffd23e';g.beginPath();g.roundRect(f.x-46,f.y+44,92,28,14);g.fill();g.fillStyle='#0c3b3a';g.font='900 17px Nunito,sans-serif';g.textAlign='center';g.fillText(tx('flag'),f.x,f.y+64)}
 }
 function frog(c,k,o={}){ /* regarde à droite, rayon ~26 */
   const {leg=0,open=0,ex=.4,ey=0,shut=0,ko=0}=o;
@@ -464,7 +557,7 @@ function draw(){
   if(mode==='dead')for(let k=0;k<3;k++){const q=deadT*1.1-k*.16;if(q<=0||q>1)continue;g.strokeStyle='#ffffff';g.globalAlpha=(1-q)*.8;g.lineWidth=4;g.beginPath();g.ellipse(fr.x,WATER+12,30+q*150,6+q*20,0,0,7);g.stroke();g.globalAlpha=1}
   for(const p of parts){g.fillStyle=p.c;g.globalAlpha=min(1,p.t*3);el(p.x,p.y,p.r,p.r)}g.globalAlpha=1;
   g.textAlign='center';g.lineJoin='round';
-  for(const x of texts){g.globalAlpha=min(1,(1.3-x.t)*3);g.font=(x.big?30:25)+'px "Titan One",Nunito,sans-serif';const y=x.y-x.t*50,hw=g.measureText(x.s).width/2+8,px=clamp(x.x,cam+hw,cam+VW-hw);g.lineWidth=7;g.strokeStyle='#0c3b3a';g.strokeText(x.s,px,y);g.fillStyle='#fff';g.fillText(x.s,px,y)}g.globalAlpha=1;
+  for(const x of texts){g.globalAlpha=min(1,(1.3-x.t)*3);g.font=ft(x.big?30:25);const y=x.y-x.t*50,hw=g.measureText(x.s).width/2+8,px=clamp(x.x,cam+hw,cam+VW-hw);g.lineWidth=7;g.strokeStyle='#0c3b3a';g.strokeText(x.s,px,y);g.fillStyle='#fff';g.fillText(x.s,px,y)}g.globalAlpha=1;
   g.restore();
   /* feuillage du haut */
   for(let i=floor(cam/52)-2;i*52-cam<VW+90;i++){const x=i*52-cam;leaf(x,top0-26,92+hash(i)*46,PI/2+(hash(i+3)-.5)*1.3,i%2?'#1f7a45':'#17603a',.3)}
@@ -475,8 +568,8 @@ function draw(){
   if(k>0&&!calm)jaws(k,top0);
   /* aide des premières parties */
   if(save.runs<3&&(mode==='fly'||mode==='hang')&&score<4){
-    const s=mode==='hang'?(fr.th>.55&&fr.v>0?'Lâche !':'Garde appuyé'):hold?'':tg?'Appuie !':'';
-    if(s){g.textAlign='center';g.font='40px "Titan One",Nunito,sans-serif';g.lineWidth=9;g.strokeStyle='#0c3b3a';g.strokeText(s,VW/2,790);g.fillStyle=s==='Garde appuyé'?'#fff':'#ffd23e';g.fillText(s,VW/2,790)}
+    const k=mode==='hang'?(fr.th>.55&&fr.v>0?'release':'hold'):hold?'':tg?'press':'';
+    if(k){const s=tx(k);g.textAlign='center';g.font=ft(40);const m=min(1,(VW-40)/g.measureText(s).width);if(m<1)g.font=ft(40*m);g.lineWidth=9;g.strokeStyle='#0c3b3a';g.strokeText(s,VW/2,790);g.fillStyle=k==='hold'?'#fff':'#ffd23e';g.fillText(s,VW/2,790)}
   }
 }
 
@@ -494,8 +587,8 @@ function jaws(k,top0){
 {let n=0;for(const l of document.querySelectorAll('#home h1 span'))l.innerHTML=[...l.textContent].map(c=>c===' '?'&nbsp;':`<b style="--i:${n++}">${c}</b>`).join('')}
 
 /* ---------- écrans ---------- */
-const row=(k,n,p,w,ok,tag='')=>`<div class="m${ok?' ok':''}"><b>${tag}${TXT[k](n)}</b><span>${ok?'Réussie':'+'+w}</span><div class="bar"><i style="width:${min(1,p/n)*100}%"></i></div><small>${min(n,floor(p))} / ${n}</small></div>`;
-const dayRow=p=>{const [k,n]=daily(),ok=save.day===today();return row(k,n,ok?n:p,DAYR,ok,'Défi du jour : ')};
+const row=(k,n,p,w,ok,tag='')=>`<div class="m${ok?' ok':''}"><b>${tag}${goal(k,n)}</b><span>${ok?tx('ok'):'+'+w}</span><div class="bar"><i style="width:${min(1,p/n)*100}%"></i></div><small>${min(n,floor(p))} / ${n}</small></div>`;
+const dayRow=p=>{const [k,n]=daily(),ok=save.day===today();return row(k,n,ok?n:p,DAYR,ok,tx('day'))};
 const list=()=>slots().map(q=>{const [k,n]=mission(q.i);return row(k,n,q.p,reward(q.i))}).join('');
 function finish(){
   let html='',won=0;
@@ -503,16 +596,16 @@ function finish(){
   for(const q of slots()){const [k,n]=mission(q.i),p=got(k,q.p),ok=p>=n;html+=row(k,n,p,reward(q.i),ok);if(ok){won+=reward(q.i);save.mis++;q.i=save.next++;q.p=0}else if(k[0]==='t')q.p=p}
   save.flies+=won;$('fl').textContent=save.flies;const done=won>0;
   store();const rec=score>stageBest;
-  $('ot').textContent=rec&&score>0?'Nouveau record\u00a0!':score>=stageBest-3&&stageBest>4?'Presque !':'Croqué !';
-  $('os').textContent=score;$('ob').textContent=(rec?'':'Record : '+save.best+'. ')+'Mouches : '+run.flies+'. Parfaits : '+run.perf;
-  $('mis2').innerHTML=(done?`<p class="won">Missions : +${won} mouches</p>`:'')+html;if(done||rec&&score>0){snd.win();buzz('success')}
+  $('ot').textContent=rec&&score>0?tx('newrec'):score>=stageBest-3&&stageBest>4?tx('almost'):tx('eaten');
+  $('os').textContent=score;$('ob').textContent=[...rec?[]:[tx('rec',save.best)],tx('fl',run.flies),tx('pf',run.perf)].join('. ');
+  $('mis2').innerHTML=(done?`<p class="won">${tx('won',won)}</p>`:'')+html;if(done||rec&&score>0){snd.win();buzz('success')}
   $('score').hidden=true;$('over').hidden=false;$('snd').hidden=false;overAt=performance.now();
 }
 let seen=false,tick=0,overAt=0,from='home';
 function again(){reset();wipe=1;$('home').hidden=true;$('over').hidden=true;press();hold=false;armed=false}
-function home(){reset();$('over').hidden=true;$('home').hidden=false;$('home').classList.remove('bye');if(seen)$('home').classList.add('fast');seen=true;$('score').hidden=true;$('snd').hidden=false;$('mc').textContent=save.mis;$('fl').textContent=save.flies}
+function home(){reset();$('over').hidden=true;$('home').hidden=false;$('home').classList.remove('bye');if(seen)$('home').classList.add('fast');seen=true;$('score').hidden=true;$('snd').hidden=false;$('misB').textContent=tx('misn',save.mis);$('fl').textContent=save.flies}
 function shop(){
-  $('sf').textContent=save.flies;$('grid').innerHTML=SKINS.map((s,i)=>`<button data-i="${i}" class="${save.skin===i?'on':''}"><canvas width="192" height="168"></canvas>${s.n}<small>${save.skin===i?'Choisie':save.own.includes(i)?'Choisir':save.flies>=s.c?'Acheter : '+s.c+' mouches':'Encore '+(s.c-save.flies)+' mouches'}</small></button>`).join('');
+  $('sf').textContent=tx('have',save.flies);$('grid').innerHTML=SKINS.map((s,i)=>`<button data-i="${i}" class="${save.skin===i?'on':''}"><canvas width="192" height="168"></canvas>${tx('n'+i)}<small>${save.skin===i?tx('chosen'):save.own.includes(i)?tx('choose'):save.flies>=s.c?tx('buy',s.c):tx('need',s.c-save.flies)}</small></button>`).join('');
   $('grid').querySelectorAll('canvas').forEach((c,i)=>{const x=c.getContext('2d');x.translate(90,104);x.scale(2,2);x.globalAlpha=save.own.includes(i)?1:.75;frog(x,SKINS[i])});
   $('shop').hidden=false;$('snd').hidden=true;
 }
@@ -529,8 +622,15 @@ $('swS').onclick=flip('sfx');$('swM').onclick=flip('mus');$('swV').onclick=()=>{
 /* installation : seulement sur la page web du jeu, pas dans l'application ni une fois installé */
 const ios=/iPhone|iPad/.test(navigator.userAgent),alone=navigator.standalone||matchMedia('(display-mode:standalone)').matches;let ask=null;
 $('inst').hidden=!!app||alone||!document.querySelector('link[rel=manifest]');
-$('stp').innerHTML=(ios?['Touche <b>Partager</b>, le carré avec une flèche vers le haut. Il est parfois dans le menu <b>•••</b>.','Descends et touche <b>Sur l\'écran d\'accueil</b>.','Touche <b>Ajouter</b>.']:['Ouvre le menu du navigateur.','Choisis <b>Installer</b> ou <b>Ajouter à l\'écran d\'accueil</b>.']).map(x=>`<li>${x}</li>`).join('');
-$('alt').textContent=ios?'Tu ne vois pas ce choix ? Ouvre cette page dans Safari.':'';
+/* langue : celle choisie, sinon celle du téléphone, sinon anglais */
+function speak(){
+  const w=save.lang||(navigator.language||'').slice(0,2).toLowerCase(),i=LANGS.findIndex(l=>l[0]===w);li=i<0?1:i;document.documentElement.lang=LANGS[li][0];
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=tx(e.dataset.t);
+  $('snd').setAttribute('aria-label',tx('set'));cv.setAttribute('aria-label',tx('scene'));$('lng').value=LANGS[li][0];$('misB').textContent=tx('misn',save.mis);
+  $('stp').innerHTML=(ios?['i1','i2','i3']:['a1','a2']).map(k=>`<li>${tx(k)}</li>`).join('');$('alt').textContent=ios?tx('i4'):'';
+}
+$('lng').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+$('lng').onchange=()=>{save.lang=$('lng').value;store();speak()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
 $('inst').onclick=()=>{wake();snd.tap();if(ask){ask.prompt();ask=null}else $('how2').hidden=false};
 $('instX').onclick=()=>{$('how2').hidden=true};$('how2').onclick=e=>{if(e.target===$('how2'))$('how2').hidden=true};
@@ -571,7 +671,7 @@ function loop(n){
   if(!paused){const calmer=save.runs<2&&score<3&&mode==='hang'?.6:1;acc+=e*calmer;while(acc>=DT){step(DT);acc-=DT}}
   draw();if(++frame%20===1)tint();
 }
-function start(d){load(d);size();sw();if(app)wake();home();intro=calm?9:0;requestAnimationFrame(loop)}
+function start(d){load(d);size();speak();sw();if(app)wake();home();intro=calm?9:0;requestAnimationFrame(loop)}
 window.gloup={intro:v=>{intro=v},snd,rig,test:v=>{ac.test=v},frog,SKINS,step:n=>{auto=false;while(n--)step(DT)},draw,press,lift,home,state:()=>({mode,score,fr,run,F,pads,wasps,hold,t}),set:o=>{Object.assign(save,o)},pal:v=>{pal=v}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>save);
 if(hot?.ready)hot.ready(start);else start(hot?.data);
