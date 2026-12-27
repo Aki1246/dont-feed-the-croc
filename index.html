@@ -34,7 +34,7 @@ html[lang=ru] h2,html[lang=ru] .num{font-family:Nunito,sans-serif;font-weight:90
 #home.fast h1 b{animation-delay:calc(var(--i)*.02s),calc(1s + var(--i)*.12s)}#home.fast #how,#home.fast #foot{animation-delay:.1s}
 .seen #flies,.seen #snd,.seen #rkB{animation:none!important}
 #home{transition:opacity .22s,transform .22s}#home.bye{opacity:0;transform:translateY(-50px)}#home.bye button{pointer-events:none}
-@keyframes drop{from{transform:translateY(-300px) rotate(-25deg)}}@keyframes sway{50%{transform:translateY(-6px)}}@keyframes pop{from{transform:scale(0)}}@keyframes rise{from{transform:translateY(160px)}}@keyframes fall{from{transform:translateY(-90px)}}
+@keyframes drop{from{transform:translateY(-300px) rotate(-25deg);opacity:0}25%{opacity:1}}@keyframes sway{50%{transform:translateY(-6px)}}@keyframes pop{from{transform:scale(0)}}@keyframes rise{from{transform:translateY(160px);opacity:0}}@keyframes fall{from{transform:translateY(-14px) scale(.6);opacity:0}}
 #home p{margin:10px 0 0;max-width:320px;background:var(--paper);padding:8px 16px;border-radius:18px}
 #foot{margin-top:auto;display:flex;gap:10px;align-items:stretch;width:100%;max-width:420px}
 #foot button{flex:1}
@@ -85,7 +85,7 @@ button{transition:transform .09s}button:active{transform:scale(.93)}
 <button class="sw" id="swV" role="switch" hidden><span><span data-t="vib"></span><small id="vibN" hidden></small></span><i></i></button>
 <label class="sw"><span data-t="lang"></span><select id="lng"></select></label>
 <button class="sw" id="lawB"><span data-t="law"></span><span aria-hidden="true">›</span></button></div>
-<button class="go" id="setX" data-t="close"></button><p id="ver">Version 16.2</p></div></div>
+<button class="go" id="setX" data-t="close"></button><p id="ver">Version 16.3</p></div></div>
 <div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="" width="96" height="96"><h2 data-t="inst2"></h2>
 <div class="bd"><ol id="stp"></ol><p id="alt"></p></div><button class="go" id="instX" data-t="close"></button></div></div>
 <div class="wrap" id="rk" hidden><div class="card"><h2 data-t="rank"></h2><p id="rkN"></p><ol class="mis bd" id="rkL"></ol><button class="go" id="rkX" data-t="close"></button></div></div>
@@ -354,7 +354,8 @@ setInterval(music,40);
 for(const b of ['shopB','shopO','close','again'])$(b).addEventListener('click',()=>{wake();snd.tap()});
 
 /* ---------- jeu ---------- */
-const say=(s,x,y,big)=>texts.push({s,x,y,t:0,big});
+/* un nouveau mot se place au-dessus de ceux déjà là, jamais dessus */
+const say=(s,x,y,big)=>{for(let n=0;n<6;n++){const o=texts.find(v=>abs(v.y-v.t*50-y)<36);if(!o)break;y=o.y-o.t*50-37}texts.push({s,x,y,t:0,big})};
 const burst=(x,y,n,c,sp=260,up=0)=>{if(calm)n=min(n,4);for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(.3,1)*sp;parts.push({x,y,vx:cos(a)*v,vy:sin(a)*v-up,r:rnd(3,8),c,t:rnd(.4,.8)})}};
 const reach=()=>max(208,312-score*3.2);
 function target(){
