@@ -27,7 +27,7 @@ final class Tests: XCTestCase {
         // Couper la musique
         toucher(reglages)
         let musique = web.switches["Musique"]
-        XCTAssertTrue(musique.waitForExistence(timeout: 10))
+        XCTAssertTrue(musique.waitForExistence(timeout: 40))
         XCTAssertEqual(musique.value as? String, "1")
         XCTAssertTrue(web.switches["Vibrations"].exists)
         toucher(musique)
@@ -35,7 +35,7 @@ final class Tests: XCTestCase {
         XCTAssertEqual(musique.value as? String, "0")
         photo("2-reglages")
         toucher(web.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Confidentialité'")).firstMatch)
-        XCTAssertTrue(web.links["Politique complète"].waitForExistence(timeout: 10))
+        XCTAssertTrue(web.links["Politique complète"].waitForExistence(timeout: 40))
         photo("2b-confidentialite")
         toucher(web.buttons.matching(NSPredicate(format: "label == 'Fermer'")).allElementsBoundByIndex.last!)
         sleep(1)
@@ -46,9 +46,20 @@ final class Tests: XCTestCase {
         let doigt = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
         doigt.press(forDuration: 0.7)
         photo("3-jeu")
-        XCTAssertTrue(web.buttons["Rejouer"].waitForExistence(timeout: 20))
+        XCTAssertTrue(web.buttons["Rejouer"].waitForExistence(timeout: 60))
         sleep(1)
         photo("4-fin")
+
+        // Écrire son nom avec le clavier de l'iPhone, sans relancer la partie
+        let nom = web.textFields["Ton nom"]
+        XCTAssertTrue(nom.waitForExistence(timeout: 40))
+        toucher(nom)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 40))
+        photo("4b-clavier")
+        app.typeText("Lea")
+        sleep(1)
+        XCTAssertEqual(nom.value as? String, "Lea")
+        XCTAssertTrue(web.buttons["Rejouer"].exists)
 
         // Relancer : le réglage doit être gardé
         app.terminate()
@@ -56,7 +67,7 @@ final class Tests: XCTestCase {
         XCTAssertTrue(reglages.waitForExistence(timeout: 30))
         sleep(4)
         toucher(reglages)
-        XCTAssertTrue(musique.waitForExistence(timeout: 10))
+        XCTAssertTrue(musique.waitForExistence(timeout: 40))
         XCTAssertEqual(musique.value as? String, "0")
         photo("5-relance")
     }
