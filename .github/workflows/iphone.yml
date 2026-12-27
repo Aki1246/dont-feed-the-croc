@@ -23,6 +23,27 @@ jobs:
           cd ios
           xcodebuild archive -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination 'generic/platform=iOS' -archivePath build/jeu.xcarchive CODE_SIGNING_ALLOWED=NO -quiet
           ls -la build/jeu.xcarchive/Products/Applications/*.app build/jeu.xcarchive/Products/Applications/*.app/Jeu
+      - name: Projet prêt à ouvrir dans Xcode
+        run: |
+          mkdir -p /tmp/mac/DontFeedTheCroc
+          cp -R ios/App ios/Tests ios/DontFeedTheCroc.xcodeproj /tmp/mac/DontFeedTheCroc/
+          cd /tmp/mac && zip -qry DontFeedTheCroc-Mac.zip DontFeedTheCroc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: projet-mac
+          path: /tmp/mac/DontFeedTheCroc-Mac.zip
+  tester:
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer le projet
+        run: |
+          xcodebuild -version
+          curl -fsSL -o /tmp/x.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q /tmp/x.zip -d /tmp && echo /tmp/xcodegen/bin >> "$GITHUB_PATH" || brew install xcodegen
+          export PATH=/tmp/xcodegen/bin:$PATH
+          ios/preparer.sh
+          cd ios && xcodegen generate
       - name: Tester sur un iPhone simulé
         run: |
           cd ios
