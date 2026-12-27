@@ -19,7 +19,7 @@ h1,h2,#score,.num{font-family:"Titan One",Nunito,sans-serif;font-weight:400;marg
 #hud{position:fixed;inset:calc(12px + var(--st)) 16px auto;pointer-events:none;color:#fff;text-align:center}
 #score{font-size:64px;text-shadow:0 4px 0 #0c3b3a88}
 #flies{position:absolute;left:0;top:4px;display:flex;gap:6px;align-items:center;background:#0c3b3acc;padding:6px 12px;border-radius:20px}
-#snd{position:fixed;right:16px;top:calc(12px + var(--st));z-index:5}#set,#how2{z-index:6}
+#snd{position:fixed;right:16px;top:calc(12px + var(--st));z-index:5}#set,#how2,#mp{z-index:6}
 #inst{position:absolute;top:calc(12px + var(--st));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px}#inst img{border-radius:9px}#how2 img{border-radius:22px}#how2 ol{text-align:left;margin:12px 0;padding-left:24px}#how2 li{margin:8px 0}#alt{font-size:15px;margin-bottom:14px!important}
 .sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;background:#d8f0d2;margin:12px 0;padding:8px 16px;font-size:18px}
 .sw i{width:58px;height:34px;border-radius:17px;background:#0c3b3a40;position:relative;transition:background .15s}.sw i::after{content:'';position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:13px;background:#fff;transition:transform .15s}
@@ -33,19 +33,19 @@ h1,h2,#score,.num{font-family:"Titan One",Nunito,sans-serif;font-weight:400;marg
 @keyframes drop{from{transform:translateY(-300px) rotate(-25deg)}}@keyframes sway{50%{transform:translateY(-6px)}}@keyframes pop{from{transform:scale(0)}}@keyframes rise{from{transform:translateY(160px)}}@keyframes fall{from{transform:translateY(-90px)}}
 #home p{margin:10px 0 0;max-width:320px;background:var(--paper);padding:8px 16px;border-radius:18px}
 #foot{margin-top:auto;display:flex;gap:10px;align-items:stretch;width:100%;max-width:420px}
-#foot .mis{flex:1;text-align:left;margin:0}
+#foot button{flex:1}
 button{font:900 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:18px;min-height:46px;min-width:46px;padding:8px 14px;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 button:active{transform:scale(.95)}
 button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 button.go{background:var(--pink);color:#fff;font-size:20px;width:100%;min-height:58px}
 .mis{background:var(--paper);border-radius:18px;padding:8px 14px;line-height:1.25;font-size:15px}
-.mis b{display:block;font-weight:900}
+.mis b{font-weight:900}.m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:7px 0;align-items:center}.m+.m{border-top:2px solid #0c3b3a1f}.m span{text-align:right;font-weight:900;color:#b3174f}.m .bar{margin:0}.m small{font-size:13px;text-align:right}.m.ok{color:#1c6e2e}.m.ok span{color:#1c6e2e}.m.ok .bar i{background:#2f9e44}.won{font-weight:900;text-align:center;color:#1c6e2e}
 .bar{height:8px;background:#0c3b3a26;border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pink)}
 .wrap{position:fixed;inset:0;display:grid;place-items:center;padding:calc(16px + var(--st)) 16px calc(16px + var(--sb));overflow-y:auto}
 .card{width:100%;max-width:350px;background:var(--paper);border-radius:28px;padding:22px 20px;text-align:center;animation:up .22s cubic-bezier(.2,1.3,.4,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .card h2{font-size:29px}
-.card .num{font-size:88px;color:var(--pink)}
+.card .num{font-size:72px;color:var(--pink)}
 .card p{margin:4px 0}
 .card .mis{background:#d8f0d2;text-align:left;margin:14px 0}
 .two{display:flex;gap:10px;margin-top:10px}.two button{flex:1;background:#d8f0d2}
@@ -61,9 +61,10 @@ button.go{background:var(--pink);color:#fff;font-size:20px;width:100%;min-height
 <div id="hud"><div id="flies"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><ellipse cx="6" cy="5" rx="5.5" ry="3.6" fill="#cfeff5" transform="rotate(28 6 5)"/><ellipse cx="14" cy="5" rx="5.5" ry="3.6" fill="#cfeff5" transform="rotate(-28 14 5)"/><ellipse cx="10" cy="11" rx="5" ry="6" fill="#ffd23e"/></svg><span id="fl">0</span></div><div id="score" hidden>0</div></div>
 <button id="snd" aria-label="Réglages"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
 <div id="home"><button id="inst" hidden><img src="icon-180.png" alt="" width="34" height="34">Installer</button><h1 aria-label="Don't Feed the Croc"><span>Don't Feed</span><span>the Croc</span></h1><p id="how">Garde le doigt appuyé pour t'accrocher. Lâche pour t'envoler.</p>
-<div id="foot"><div class="mis" id="mis1"></div><button id="shopB">Grenouilles</button></div></div>
+<div id="foot"><button id="misB">Missions : <span id="mc">0</span> réussies</button><button id="shopB">Grenouilles</button></div></div>
 <div class="wrap" id="over" hidden><div class="card"><h2 id="ot"></h2><div class="num" id="os"></div><p id="ob"></p><div class="mis" id="mis2"></div><button class="go" id="again">Rejouer</button><div class="two"><button id="shopO">Grenouilles</button></div></div></div>
 <div class="wrap" id="shop" hidden><div class="card"><h2>Grenouilles</h2><p>Tu as <span id="sf"></span> mouches</p><div id="grid"></div><button class="go" id="close">Retour</button></div></div>
+<div class="wrap" id="mp" hidden><div class="card"><h2>Missions</h2><div class="mis" id="mis1"></div><button class="go" id="misX">Fermer</button></div></div>
 <div class="wrap" id="set" hidden><div class="card"><h2>Réglages</h2>
 <button class="sw" id="swS" role="switch"><span>Sons du jeu</span><i></i></button>
 <button class="sw" id="swM" role="switch"><span>Musique</span><i></i></button>
@@ -83,7 +84,7 @@ const rnd=(a,b)=>a+random()*(b-a),clamp=(v,a,b)=>max(a,min(b,v)),hash=i=>{const 
 
 /* ---------- sauvegarde ---------- */
 const KEY='gloup1';
-let save={best:0,flies:0,runs:0,skin:0,own:[0],mis:0,misP:0,sfx:true,mus:true,vib:true};
+let save={best:0,flies:0,runs:0,skin:0,own:[0],mis:0,misP:0,sfx:true,mus:true,vib:true,slots:null,next:0,day:0};
 const load=d=>{if(!d||typeof d!=='object')return;const {mute,...o}=d;if(mute&&!('sfx' in o))o.sfx=o.mus=false;save={...save,...o}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
 /* application iPhone : sauvegarde de secours et vibrations passent par le téléphone */
@@ -101,9 +102,25 @@ const SKINS=[
  {n:'Ninja',c:90,b:'#3fa7d6',d:'#23759c',l:'#dff4ff',k:'#ff9e80',hat:'ninja'},
  {n:'Abeille',c:160,b:'#ffc928',d:'#d99a00',l:'#fff5c9',k:'#ff8a5c',hat:'bee'},
  {n:'Pirate',c:260,b:'#a56cc1',d:'#74418f',l:'#f3e2fa',k:'#ff9bb0',hat:'pirate'},
- {n:'Reine',c:400,b:'#f4f1e4',d:'#c9c3a8',l:'#ffffff',k:'#ff8fb0',hat:'crown'}];
-const MIS=[['score',5,'Atteins la fleur 5'],['flies',3,'Attrape 3 mouches en une partie'],['pads',1,'Rebondis sur un nénuphar'],['skip',1,'Saute par-dessus une fleur'],['score',12,'Atteins la fleur 12'],['flies',8,'Attrape 8 mouches en une partie'],['skip',3,'Saute 3 fleurs en une partie'],['score',22,'Atteins la fleur 22'],['pads',3,'Rebondis 3 fois en une partie'],['flies',15,'Attrape 15 mouches en une partie'],['score',35,'Atteins la fleur 35'],['skip',6,'Saute 6 fleurs en une partie'],['score',50,'Atteins la fleur 50'],['perf',5,'Fais 5 lâchers parfaits en une partie'],['perf',15,'Fais 15 lâchers parfaits en une partie'],['score',80,'Atteins la fleur 80']];
-const reward=()=>5+save.mis*2;
+ {n:'Reine',c:400,b:'#f4f1e4',d:'#c9c3a8',l:'#ffffff',k:'#ff8fb0',hat:'crown'},
+ {n:'Panda',c:550,b:'#ffffff',d:'#2b2b33',l:'#f1f1f4',k:'#ff9bb0',hat:'panda'},
+ {n:'Robot',c:750,b:'#9fb4c0',d:'#5d7482',l:'#dbe7ed',k:'#4fe3d1',hat:'robot'},
+ {n:'Sorcier',c:1000,b:'#4fc9b0',d:'#24806f',l:'#dcfff6',k:'#ff9e80',hat:'magic'},
+ {n:'Dragon',c:1500,b:'#e8442e',d:'#9c1f1a',l:'#ffd98a',k:'#ffb347',hat:'dragon'}];
+/* missions : l'ordre sert aux sauvegardes, ajouter seulement à la fin. Un type en t… se cumule sur plusieurs parties. */
+const TXT={score:n=>`Atteins la fleur ${n}`,flies:n=>`Gagne ${n} mouches en une partie`,pads:n=>n>1?`Rebondis ${n} fois en une partie`:'Rebondis sur un nénuphar',skip:n=>n>1?`Saute ${n} fleurs en une partie`:'Saute par-dessus une fleur',
+ perf:n=>`Fais ${n} lâchers parfaits en une partie`,ser:n=>`Fais ${n} parfaits de suite`,save:n=>n>1?`Sois sauvé ${n} fois par une bulle en une partie`:'Sois sauvé par une bulle',
+ tscore:n=>`Traverse ${n} fleurs en tout`,tflies:n=>`Gagne ${n} mouches en tout`,truns:n=>`Joue ${n} parties`,tperf:n=>`Fais ${n} parfaits en tout`,tpads:n=>`Rebondis ${n} fois en tout`,tskip:n=>`Saute ${n} fleurs en tout`};
+const MIS=('score 5,flies 3,pads 1,skip 1,score 12,flies 8,skip 3,score 22,pads 3,flies 15,score 35,skip 6,score 50,perf 5,perf 15,score 80,'+
+ 'truns 10,ser 3,tscore 150,save 1,tperf 30,tflies 40,score 28,ser 5,tpads 12,tskip 20,perf 10,truns 25,tscore 400,flies 12,'+
+ 'pads 4,ser 7,score 42,tperf 80,save 2,tflies 100,skip 10,truns 50,tscore 800,perf 20,'+
+ 'score 60,ser 10,tpads 40,tskip 60,flies 20,tperf 200,score 70,truns 80,tscore 1500,ser 12,'+
+ 'perf 30,tflies 250,skip 15,score 90,pads 6,tperf 400,ser 15,truns 120,tscore 3000,score 100').split(',').map(x=>{const [k,n]=x.split(' ');return [k,+n]});
+const LOOP=[['tscore',1000],['tperf',150],['truns',30],['tflies',80],['tskip',40],['tpads',25]]; /* après la 60e, sans fin */
+const mission=i=>MIS[i]||(k=>{const [a,n]=LOOP[k%6];return [a,n*(1+floor(k/6)*.5)]})(i-MIS.length);
+const reward=i=>i<10?5:i<25?8:i<40?12:18;
+const DAY=[['score',18],['perf',8],['flies',6],['ser',4],['skip',3],['score',25],['perf',12],['ser',6],['pads',2]],DAYR=15;
+const today=()=>{const d=new Date();return d.getFullYear()*372+d.getMonth()*31+d.getDate()};
 /* ciel haut, ciel bas, collines, arbres, roseaux, eau haut, eau bas, astre */
 const PAL=[['#38b6b0','#ffe9ad','#86cfae','#3f9f83','#1c6e5e','#2aa59b','#0d5c5a','#fff6cf'],
 ['#f0607a','#ffd28a','#e88f7a','#a34a66','#5e2747','#d9637a','#6d2850','#fff0b8'],
@@ -117,20 +134,29 @@ let mode='idle',hold=false,armed=false,paused=false,deadT=0;
 let F,fr,flies,wasps,pads,parts,texts,score,run,croc,pal=0,stageBest,trail,streak=0,bubbles,intro=9,wipe=0,idle=0;
 const flower=i=>F[i-1];
 function gen(){
-  const i=F.length+1,p=F[F.length-1],easy=i<5;
-  const f={i,x:p?p.x+(easy?195:205+min(i*2.6,85)+rnd(-10,45)):165,y:easy?rnd(370,410):rnd(300,455),t:0,used:false,hue:floor(hash(i*3.3)*3),amp:0,ph:rnd(0,6),pop:0};
-  f.y0=f.y;if(i>10&&random()<min(.5,.15+i*.008))f.amp=rnd(25,55);
+  const i=F.length+1,p=F[F.length-1],easy=i<6;
+  const f={i,x:p?p.x+(easy?195:208+min(i*2.8,95)+rnd(-10,45)):165,y:easy?rnd(370,410):rnd(300,455),t:0,used:false,hue:floor(hash(i*3.3)*3),amp:0,ph:rnd(0,6),pop:0};
+  f.y0=f.y;if(i>8&&random()<min(.6,.18+i*.008))f.amp=rnd(25,min(75,40+i*.5));
   F.push(f);
   if(!p)return;
   const mx=(p.x+f.x)/2,my=(p.y+f.y)/2;
   if(i===2||random()<.15)flies.push({x:mx+rnd(-30,30),y:my+rnd(75,140),ph:random()*6});
   if(i>5&&i%4===0&&random()<.45)bubbles.push({x:mx,y:my+rnd(-30,60)});
   if(i===3||(i>3&&random()<max(.12,.34-i*.005)))pads.push({x:mx+rnd(-20,20),hit:0});
-  else if(i>14&&random()<min(.42,.14+i*.006))wasps.push({x:mx,y0:random()<.7?rnd(680,730):rnd(170,210),y:0,ph:rnd(0,6)});
+  else if(i>11&&random()<min(.42,.14+i*.006))wasps.push({x:mx,y0:random()<.7?rnd(680,730):rnd(170,210),y:0,ph:rnd(0,6)});
+}
+/* trois missions à la fois ; reprend l'avancée des anciennes sauvegardes */
+function slots(){if(!Array.isArray(save.slots)||save.slots.length!==3){save.slots=[0,1,2].map(k=>({i:save.mis+k,p:0}));save.next=save.mis+3}return save.slots}
+const got=(k,p)=>k[0]==='t'?p+(run[k.slice(1)]||0):run[k]||0;
+const daily=()=>DAY[today()%DAY.length];
+/* message en pleine partie dès qu'une mission est remplie */
+function check(){
+  const l=slots().map(q=>[q.i,...mission(q.i),q.p]);if(save.day!==today())l.push(['jour',...daily(),0]);
+  for(const [id,k,n,p] of l)if(!run.told[id]&&got(k,p)>=n){run.told[id]=1;say('Mission réussie !',fr.x,fr.y-105,1);snd.win()}
 }
 function reset(){
   F=[];flies=[];wasps=[];pads=[];bubbles=[];streak=0;parts=[];texts=[];trail=[];score=0;cam=0;camY=0;deadT=0;
-  run={perf:0,flies:0,pads:0,skip:0,score:0};stageBest=save.best;
+  run={perf:0,ser:0,save:0,runs:1,told:{},flies:0,pads:0,skip:0,score:0};stageBest=save.best;
   while(F.length<8)gen();
   fr={x:0,y:620,vx:0,vy:0,rot:0,sq:0,f:null,L:0,th:0,v:0,tg:0,shield:false,safe:0,stun:false,blink:2};
   croc={x:-60,y:0,jaw:0,snap:0};idle=0;mode='idle';armed=false;
@@ -205,7 +231,7 @@ for(const b of ['shopB','shopO','close','again'])$(b).addEventListener('click',(
 /* ---------- jeu ---------- */
 const say=(s,x,y,big)=>texts.push({s,x,y,t:0,big});
 const burst=(x,y,n,c,sp=260,up=0)=>{if(calm)n=min(n,4);for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(.3,1)*sp;parts.push({x,y,vx:cos(a)*v,vy:sin(a)*v-up,r:rnd(3,8),c,t:rnd(.4,.8)})}};
-const reach=()=>max(215,315-score*2.6);
+const reach=()=>max(208,312-score*3.2);
 function target(){
   const REACH=reach();
   let b=null,bc=1e9;
@@ -220,6 +246,7 @@ function stick(f){
     if(sk>0&&score>1){run.skip+=sk;gain(1);say('Super saut ! +1',f.x,f.y-70,1)}
     $('score').textContent=score;bump('score');
     if(stageBest>0&&score===stageBest+1){say('Record battu !',f.x,f.y-110,1);snd.win();burst(f.x,f.y,26,'#ffd23e',420)}
+    const w=floor((score-3)/16);if(w>(run.when||0)){run.when=w;say(WHEN[w%4],f.x+60,f.y+150,1)}
     while(F.length<score+9)gen();
   }
   burst(f.x,f.y,7,'#fff',170);snd.stick();buzz('light');
@@ -229,7 +256,7 @@ function gain(n){bump('flies');run.flies+=n;save.flies+=n;$('fl').textContent=sa
 const sweet=()=>mode==='hang'&&fr.v>0&&fr.th>.6&&fr.th<1;
 function letGo(boost=1){
   const f=fr.f;if(!f)return;f.used=true;fr.f=null;
-  const ok=boost===1&&sweet();if(ok){streak++;run.perf++;burst(fr.x,fr.y,8,'#ffd23e',240);texts=texts.filter(x=>x.big);say(streak===5?'Mouches x2 !':streak>1?'Parfait x'+streak:'Parfait !',fr.x,fr.y-62,streak===5);snd.perf();buzz('medium')}else streak=0;
+  const ok=boost===1&&sweet();if(ok){streak++;run.perf++;run.ser=max(run.ser,streak);burst(fr.x,fr.y,8,'#ffd23e',240);texts=texts.filter(x=>x.big);say(streak===5?'Mouches x2 !':streak>1?'Parfait x'+streak:'Parfait !',fr.x,fr.y-62,streak===5);snd.perf();buzz('medium')}else streak=0;
   const v=fr.v*boost*(ok?1.07:1);fr.vx=cos(fr.th)*v;fr.vy=-sin(fr.th)*v-(fr.v>0?70:0);fr.sq=1;mode='fly';snd.fly();
 }
 function press(){
@@ -258,7 +285,7 @@ function step(dt){
     fr.rot+=((fr.stun?fr.rot+1:clamp(atan2(fr.vy,max(120,fr.vx))*.55,-.7,.7))-fr.rot)*min(1,dt*9);
     if(hold&&armed&&!fr.stun){const f=target();if(f)stick(f)}
     if(fr.vy>0&&fr.y>WATER-22&&!fr.stun)for(const p of pads)if(!p.hit&&abs(p.x-fr.x)<66){p.hit=.001;fr.y=WATER-24;fr.vy=-870;fr.vx=max(fr.vx,280);fr.sq=1;run.pads++;snd.pad();buzz('medium');burst(fr.x,WATER,10,'#e8fffb',260,120);say('Ouf !',fr.x,WATER-90);break}
-    if(fr.y>WATER-10&&fr.shield){pop();fr.stun=false;fr.y=WATER-24;fr.vy=-900;fr.vx=max(fr.vx,280);say('Sauvé !',fr.x,WATER-90,1)}
+    if(fr.y>WATER-10&&fr.shield){pop();fr.stun=false;fr.y=WATER-24;fr.vy=-900;fr.vx=max(fr.vx,280);run.save++;say('Sauvé !',fr.x,WATER-90,1)}
     if(fr.y>WATER+14)die();
   }else if(mode==='hang'){
     const f=fr.f;fr.tg+=dt;f.t+=dt;
@@ -276,6 +303,7 @@ function step(dt){
     if(deadT>1.4&&$('over').hidden)finish();
   }
   if(mode==='fly'||mode==='hang'){
+    if(tick++%30===0)check();
     for(const b of flies)if(!b.got&&hypot(b.x-fr.x,b.y-fr.y)<52){b.got=1;gain(streak>4?2:1);snd.eat();burst(b.x,b.y,5,'#ffd23e',150)}
     fr.safe=max(0,fr.safe-dt);
     for(const b of bubbles)if(!b.got&&!fr.shield&&hypot(b.x-fr.x,b.y-fr.y)<62){b.got=1;fr.shield=true;snd.shield();say('Bulle de secours',b.x,b.y-50)}
@@ -297,7 +325,7 @@ function pose(){
   const c=idle%6,h=(c-1.6)/.5,l=(c-4)/.34;
   return {y:h>0&&h<1?-70*sin(h*PI):0,q:h>-.3&&h<0?.18*sin(-h/.3*PI):h>1&&h<1.6?.2*sin((h-1)/.6*PI):h>0&&h<1?-.12:0,lick:l>0&&l<1?sin(l*PI):0,fly:c<4.17?min(1,c/1.2):0};
 }
-const life=f=>max(1.7,2.7-f.i*.02);
+const life=f=>max(1.45,2.7-f.i*.022);
 
 /* ---------- dessin ---------- */
 const HUE=[['#ff3d7f','#c9185a','#ffd23e'],['#ff7a2f','#cf4a12','#fff0a8'],['#ffffff','#e3b8cf','#ff3d7f']];
@@ -317,6 +345,17 @@ function back(top){
   const c3=cam*.6;for(let i=floor(c3/46)-1;i*46-c3<VW+60;i++){const x=i*46-c3+hash(i+50)*30,h=60+hash(i+70)*110;
     leaf(x,WATER+10,h,-PI/2+(hash(i+20)-.5)*.6,P[4],.13);leaf(x+12,WATER+10,h*.7,-PI/2+.4,P[4],.15);
     if(hash(i+33)>.6){g.strokeStyle=P[4];g.lineWidth=4;g.beginPath();g.moveTo(x-8,WATER);g.lineTo(x-10,WATER-h-24);g.stroke();el(x-10,WATER-h-34,7,20)}}
+}
+const WHEN=['Le matin','Le coucher du soleil','La nuit','L\'aube'];
+function life2(){
+  if(calm)return;const a=floor(pal+.15)%4;
+  if(a!==2)for(let i=0;i<3;i++){const x=((i*260+t*(26+i*7)-cam*.18)%(VW+240)+VW+240)%(VW+240)-120,y=250+i*62+sin(t*.8+i*2)*16,w=sin(t*7+i)*9;g.strokeStyle=P[4];g.globalAlpha=.5;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(x-16,y-w);g.quadraticCurveTo(x-6,y-6,x,y);g.quadraticCurveTo(x+6,y-6,x+16,y-w);g.stroke()}
+  else for(let i=0;i<14;i++){const x=((i*97-cam*.5+sin(t*.7+i)*30)%(VW+40)+VW+40)%(VW+40)-20,y=470+hash(i)*380+sin(t+i*2)*18;g.globalAlpha=max(0,sin(t*2+i*1.7))*.9;g.fillStyle='#e8ff9a';el(x,y,4,4);g.globalAlpha*=.25;el(x,y,11,11)}
+  g.globalAlpha=1;
+}
+function fish(){
+  if(calm)return;const n=floor(t/3.4),q=(t/3.4-n)/.26;if(q>1)return;
+  const x=cam+VW*(.45+hash(n)*.5),y=WATER-sin(q*PI)*74;g.save();g.translate(x-q*50,y);g.rotate(-.9+q*-1.3+PI);g.scale(1,-1);g.fillStyle=P[6];el(0,0,17,8);g.beginPath();g.moveTo(-13,0);g.lineTo(-27,-9);g.lineTo(-27,9);g.fill();g.fillStyle='#fff';el(9,-2,2.6,2.6);g.restore();
 }
 function water(){
   const bot=1010-min(0,camY),s=g.createLinearGradient(0,WATER,0,1000);s.addColorStop(0,P[5]);s.addColorStop(1,P[6]);g.fillStyle=s;
@@ -361,6 +400,10 @@ function frog(c,k,o={}){ /* regarde à droite, rayon ~26 */
     else{c.fillStyle='#0c3b3a';E(x+1+ex*4,-21+ey*4,5.2,5.8);c.fillStyle='#fff';E(x+3+ex*4,-23.500+ey*4,1.9,1.9)}}
   c.fillStyle=k.k;c.globalAlpha*=.75;E(-1,0,4.5,3);E(24,-1,3,3);c.globalAlpha/=.75;
   if(open){c.fillStyle='#7a1235';E(16,2,8,7)}else{c.strokeStyle='#0c3b3a';c.lineWidth=2.6;c.beginPath();c.arc(12,-3,9,.35,PI-.35);c.stroke()}
+  if(k.hat==='panda'){c.fillStyle='#2b2b33';E(-15,-32,7,7);E(28,-31,6,6)}
+  if(k.hat==='robot'){line('#5d7482',3,[6,-30,6,-46]);c.fillStyle='#ff4d6d';E(6,-48,5,5);c.fillStyle='#5d7482';for(const [x,y] of [[-20,-4],[-18,8],[-10,16]])E(x,y,2.2,2.2)}
+  if(k.hat==='magic'){c.fillStyle='#3b2f8f';c.beginPath();c.moveTo(-10,-31);c.quadraticCurveTo(2,-52,-6,-72);c.quadraticCurveTo(18,-54,22,-31);c.fill();c.fillStyle='#51429f';E(6,-31,25,6);c.fillStyle='#ffd23e';E(5,-46,3.4,3.4);E(10,-37,2.4,2.4);E(0,-58,2.2,2.2)}
+  if(k.hat==='dragon'){c.fillStyle='#ffd98a';for(const [x,d] of [[-10,-1],[22,1]]){c.beginPath();c.moveTo(x-5,-28);c.quadraticCurveTo(x+d*2,-40,x+d*9,-48);c.quadraticCurveTo(x+d*9,-34,x+5,-28);c.fill()}c.fillStyle='#ffb347';for(let i=0;i<4;i++){const a=2.6+i*.32,x=28*cos(a),y=-23*sin(a);c.beginPath();c.moveTo(x-4,y+5);c.lineTo(x-9,y-7);c.lineTo(x+5,y-3);c.fill()}}
   if(k.hat==='crown'){c.fillStyle='#ffc928';c.beginPath();c.moveTo(-9,-31);c.lineTo(-12,-49);c.lineTo(-3,-41);c.lineTo(4,-52);c.lineTo(11,-41);c.lineTo(20,-49);c.lineTo(18,-31);c.fill();c.fillStyle='#e91e68';E(4,-37,3,3)}
   if(k.hat==='pirate'){c.fillStyle='#24212e';c.beginPath();c.moveTo(-22,-29);c.quadraticCurveTo(6,-62,34,-29);c.quadraticCurveTo(6,-38,-22,-29);c.fill();c.fillStyle='#fff';E(6,-41,4,4);line('#fff',2,[0,-36,12,-46]);if(!ko){c.fillStyle='#24212e';E(17,-21,9.5,9.5)}}
 }
@@ -380,7 +423,7 @@ function draw(){
   colours();const d=cv.width/W;g.setTransform(d*S,0,0,d*S,0,0);
   const top0=1000-VH;g.translate(rnd(-1,1)*shake,VH-1000+rnd(-1,1)*shake);
   const top=top0+camY;
-  g.save();g.translate(0,-camY*.35);back(top0+camY-60);g.restore();
+  g.save();g.translate(0,-camY*.35);back(top0+camY-60);life2();g.restore();
   g.save();g.translate(-cam,-camY);
   if(mode==='idle'||cam<250){ /* champignon de départ */
     g.fillStyle='#f3e3c3';g.beginPath();g.moveTo(-22,650);g.quadraticCurveTo(-8,770,-34,WATER+12);g.lineTo(34,WATER+12);g.quadraticCurveTo(12,770,24,650);g.fill();g.fillStyle='#d8bf94';g.beginPath();g.moveTo(-22,650);g.quadraticCurveTo(-8,770,-34,WATER+12);g.lineTo(-14,WATER+12);g.quadraticCurveTo(4,770,-8,650);g.fill();
@@ -393,7 +436,7 @@ function draw(){
   for(const b of bubbles)if(!b.got&&b.x>cam-50&&b.x<cam+VW+50)bubble(b.x,b.y+sin(t*2+b.x)*8,25);
   for(const w of wasps)if(w.x>cam-50&&w.x<cam+VW+50){g.save();g.translate(w.x,w.y);const a=sin(t*60)*.4;g.fillStyle='#ffffffb0';el(2,-19,8,15,.3+a);el(12,-18,7,13,.7+a);g.fillStyle='#2b2118';g.beginPath();g.moveTo(20,-5);g.lineTo(36,2);g.lineTo(20,8);g.fill();g.fillStyle='#ffb703';el(3,0,23,15);g.save();g.beginPath();g.ellipse(3,0,23,15,0,0,7);g.clip();g.fillStyle='#2b2118';g.fillRect(4,-20,6,40);g.fillRect(15,-20,6,40);g.restore();g.fillStyle='#fff';el(-10,-4,6,6);g.fillStyle='#d00000';el(-12,-4,3,3);g.strokeStyle='#2b2118';g.lineWidth=3.5;g.beginPath();g.moveTo(-18,-13);g.lineTo(-5,-9);g.stroke();g.restore()}
   if(!calm&&mode!=='idle')trail.forEach((p,i)=>{if(i%3)return;g.fillStyle='#ffffff';g.globalAlpha=i/trail.length*.35;el(p.x,p.y,i/trail.length*9,i/trail.length*9)});g.globalAlpha=1;
-  const jaw=croc.snap>0||mode==='dead'&&deadT<BITE;if(!jaw){water();for(const p of pads)drawPad(p);drawCroc()}else drawCroc();
+  const jaw=croc.snap>0||mode==='dead'&&deadT<BITE;if(!jaw){fish();water();for(const p of pads)drawPad(p);drawCroc()}else drawCroc();
   if(!(mode==='dead'&&deadT>BITE+.3)){
     const f=fr.f,k=SKINS[save.skin]||SKINS[0];
     if(f){const m=.72,ca=cos(fr.rot),sa=sin(fr.rot),mx=fr.x+16*ca-2*sa,my=fr.y+16*sa+2*ca,q=min(1,fr.tg/.06),ex=mx+(f.x-mx)*q,ey=my+(f.y-my)*q;
@@ -435,25 +478,31 @@ function jaws(k,top0){
 {let n=0;for(const l of document.querySelectorAll('#home h1 span'))l.innerHTML=[...l.textContent].map(c=>c===' '?'&nbsp;':`<b style="--i:${n++}">${c}</b>`).join('')}
 
 /* ---------- écrans ---------- */
-function misHTML(done){const m=MIS[save.mis];if(done)return `<b>Mission réussie !</b>${done}`;if(!m)return '<b>Toutes les missions sont finies</b>Bravo ! Bats ton record.';
-  const v=min(m[1],run[m[0]]);return `<b>Mission : +${reward()} mouches</b>${m[2]}<div class="bar"><i style="width:${v/m[1]*100}%"></i></div>`}
+const row=(k,n,p,w,ok,tag='')=>`<div class="m${ok?' ok':''}"><b>${tag}${TXT[k](n)}</b><span>${ok?'Réussie':'+'+w}</span><div class="bar"><i style="width:${min(1,p/n)*100}%"></i></div><small>${min(n,floor(p))} / ${n}</small></div>`;
+const dayRow=p=>{const [k,n]=daily(),ok=save.day===today();return row(k,n,ok?n:p,DAYR,ok,'Défi du jour : ')};
+const list=()=>slots().map(q=>{const [k,n]=mission(q.i);return row(k,n,q.p,reward(q.i))}).join('');
 function finish(){
-  let done='';const m=MIS[save.mis];if(m&&run[m[0]]>=m[1]){const r=reward();save.flies+=r;save.mis++;done=`${m[2]} : +${r} mouches`;$('fl').textContent=save.flies}
+  let html='',won=0;
+  if(save.day!==today()){const [k,n]=daily();if(run[k]>=n){save.day=today();won+=DAYR;html+=dayRow(n)}}
+  for(const q of slots()){const [k,n]=mission(q.i),p=got(k,q.p),ok=p>=n;html+=row(k,n,p,reward(q.i),ok);if(ok){won+=reward(q.i);save.mis++;q.i=save.next++;q.p=0}else if(k[0]==='t')q.p=p}
+  save.flies+=won;$('fl').textContent=save.flies;const done=won>0;
   store();const rec=score>stageBest;
   $('ot').textContent=rec&&score>0?'Nouveau record\u00a0!':score>=stageBest-3&&stageBest>4?'Presque !':'Croqué !';
   $('os').textContent=score;$('ob').textContent=(rec?'':'Record : '+save.best+'. ')+'Mouches : '+run.flies+'. Parfaits : '+run.perf;
-  $('mis2').innerHTML=misHTML(done);if(done||rec&&score>0){snd.win();buzz('success')}
+  $('mis2').innerHTML=(done?`<p class="won">Missions : +${won} mouches</p>`:'')+html;if(done||rec&&score>0){snd.win();buzz('success')}
   $('score').hidden=true;$('over').hidden=false;$('snd').hidden=false;overAt=performance.now();
 }
-let seen=false,overAt=0,from='home';
+let seen=false,tick=0,overAt=0,from='home';
 function again(){reset();wipe=1;$('home').hidden=true;$('over').hidden=true;press();hold=false;armed=false}
-function home(){reset();$('over').hidden=true;$('home').hidden=false;$('home').classList.remove('bye');if(seen)$('home').classList.add('fast');seen=true;$('score').hidden=true;$('snd').hidden=false;$('mis1').innerHTML=misHTML();$('fl').textContent=save.flies}
+function home(){reset();$('over').hidden=true;$('home').hidden=false;$('home').classList.remove('bye');if(seen)$('home').classList.add('fast');seen=true;$('score').hidden=true;$('snd').hidden=false;$('mc').textContent=save.mis;$('fl').textContent=save.flies}
 function shop(){
   $('sf').textContent=save.flies;$('grid').innerHTML=SKINS.map((s,i)=>`<button data-i="${i}" class="${save.skin===i?'on':''}"><canvas width="192" height="168"></canvas>${s.n}<small>${save.skin===i?'Choisie':save.own.includes(i)?'Choisir':save.flies>=s.c?'Acheter : '+s.c+' mouches':'Encore '+(s.c-save.flies)+' mouches'}</small></button>`).join('');
   $('grid').querySelectorAll('canvas').forEach((c,i)=>{const x=c.getContext('2d');x.translate(90,104);x.scale(2,2);x.globalAlpha=save.own.includes(i)?1:.75;frog(x,SKINS[i])});
   $('shop').hidden=false;$('snd').hidden=true;
 }
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!save.own.includes(i)){if(save.flies<SKINS[i].c)return;save.flies-=SKINS[i].c;save.own.push(i);snd.win()}save.skin=i;store();$('fl').textContent=save.flies;shop()};
+$('misB').onclick=()=>{wake();snd.tap();$('mis1').innerHTML=dayRow(0)+list();$('mp').hidden=false};
+$('misX').onclick=()=>{$('mp').hidden=true};$('mp').onclick=e=>{if(e.target===$('mp'))$('mp').hidden=true};
 $('shopB').onclick=()=>{from='home';shop()};$('shopO').onclick=()=>{from='over';$('over').hidden=true;shop()};
 $('close').onclick=()=>{$('shop').hidden=true;home()};
 $('again').onclick=()=>{wake();if(performance.now()-overAt>250)again()};
@@ -479,7 +528,7 @@ cv.addEventListener('pointerdown',e=>{if(pid!==null||mode==='dead')return;pid=e.
 for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{wake();if(e.pointerId!==pid)return;pid=null;lift()});
 for(const n of ['touchstart','touchmove'])cv.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||e.target.tagName==='BUTTON')return;e.preventDefault();wake();if(!$('shop').hidden||!$('set').hidden||!$('how2').hidden)return;if(!$('over').hidden){if(performance.now()-overAt>400)again();return}if(mode!=='dead')press()});
+addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||e.target.tagName==='BUTTON')return;e.preventDefault();wake();if(!$('shop').hidden||!$('set').hidden||!$('how2').hidden||!$('mp').hidden)return;if(!$('over').hidden){if(performance.now()-overAt>400)again();return}if(mode!=='dead')press()});
 addEventListener('keyup',e=>{if(e.code==='Space')lift()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='fly'||mode==='hang')){paused=true;pid=null;hold=false;armed=false;$('pause').hidden=false}});
 
