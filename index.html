@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Don't Feed">
 <link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f7a45">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d5c5a">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:light;--ink:#0c3b3a;--pink:#e91e68;--paper:#fffbe8}
@@ -76,7 +76,7 @@ button{transition:transform .09s}button:active{transform:scale(.93)}#inst:active
 <button class="sw" id="swM" role="switch"><span data-t="mus"></span><i></i></button>
 <button class="sw" id="swV" role="switch" hidden><span data-t="vib"></span><i></i></button>
 <label class="sw"><span data-t="lang"></span><select id="lng"></select></label>
-<button class="go" id="setX" data-t="close"></button><p id="ver">Version 13</p></div></div>
+<button class="go" id="setX" data-t="close"></button><p id="ver">Version 14</p></div></div>
 <div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="" width="96" height="96"><h2 data-t="inst2"></h2>
 <ol id="stp"></ol><p id="alt"></p><button class="go" id="instX" data-t="close"></button></div></div>
 <div id="probe" style="position:fixed;visibility:hidden;width:0;height:var(--st)"></div>
@@ -562,10 +562,11 @@ function draw(){
   /* feuillage du haut */
   for(let i=floor(cam/52)-2;i*52-cam<VW+90;i++){const x=i*52-cam;leaf(x,top0-26,92+hash(i)*46,PI/2+(hash(i+3)-.5)*1.3,i%2?'#1f7a45':'#17603a',.3)}
   if(touch){const q=min(1,touch.t/.3);g.strokeStyle='#ffffff';g.lineWidth=5;g.globalAlpha=(1-q)*.75;g.beginPath();g.arc(touch.x,touch.y,26+q*52,0,7);g.stroke();if(touch.on){g.globalAlpha=.16;g.fillStyle='#ffffff';el(touch.x,touch.y,46,46)}g.globalAlpha=1}
-  if(flat){for(let i=floor(cam/38)-2;i*38-cam<VW+70;i++)leaf(i*38-cam,top0-14,54+hash(i+90)*34,PI/2+(hash(i+91)-.5)*1.1,BAR,.42);g.fillStyle=BAR;g.fillRect(-20,top0-30,VW+40,36)}
   /* gueule du croco qui s'ouvre sur le jeu */
   const k=intro<9?1-clamp((intro-.3)/.55,0,1)**2*(3-2*clamp((intro-.3)/.55,0,1)):wipe*wipe*.8;
   if(k>0&&!calm)jaws(k,top0);
+  /* barre d'état opaque : sa couleur se fond dans le feuillage, sans bord visible */
+  if(flat){const n=260,q=g.createLinearGradient(0,top0,0,top0+n);for(let i=0;i<=12;i++){const x=clamp((i/12-.04)/.96,0,1);q.addColorStop(i/12,`rgba(13,92,90,${(1-x*x*(3-2*x)).toFixed(3)})`)}g.fillStyle=q;g.fillRect(-20,top0-1,VW+40,n+1)}
   /* aide des premières parties */
   if(save.runs<3&&(mode==='fly'||mode==='hang')&&score<4){
     const k=mode==='hang'?(fr.th>.55&&fr.v>0?'release':'hold'):hold?'':tg?'press':'';
