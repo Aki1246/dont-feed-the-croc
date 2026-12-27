@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Don't Feed">
-<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f7a45">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -19,7 +19,8 @@ h1,h2,#score,.num{font-family:"Titan One",Nunito,sans-serif;font-weight:400;marg
 #hud{position:fixed;inset:calc(12px + var(--st)) 16px auto;pointer-events:none;color:#fff;text-align:center}
 #score{font-size:64px;text-shadow:0 4px 0 #0c3b3a88}
 #flies{position:absolute;left:0;top:4px;display:flex;gap:6px;align-items:center;background:#0c3b3acc;padding:6px 12px;border-radius:20px}
-#snd{position:fixed;right:16px;top:calc(12px + var(--st));z-index:5}#set{z-index:6}
+#snd{position:fixed;right:16px;top:calc(12px + var(--st));z-index:5}#set,#how2{z-index:6}
+#inst{position:absolute;top:calc(12px + var(--st));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px}#inst img{border-radius:9px}#how2 img{border-radius:22px}#how2 ol{text-align:left;margin:12px 0;padding-left:24px}#how2 li{margin:8px 0}#alt{font-size:15px;margin-bottom:14px!important}
 .sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;background:#d8f0d2;margin:12px 0;padding:8px 16px;font-size:18px}
 .sw i{width:58px;height:34px;border-radius:17px;background:#0c3b3a40;position:relative;transition:background .15s}.sw i::after{content:'';position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:13px;background:#fff;transition:transform .15s}
 .sw[aria-checked=true] i{background:var(--pink)}.sw[aria-checked=true] i::after{transform:translateX(24px)}
@@ -59,7 +60,7 @@ button.go{background:var(--pink);color:#fff;font-size:20px;width:100%;min-height
 <canvas id="c" role="img" aria-label="Jeu : une grenouille se balance de fleur en fleur au-dessus d'un lagon"></canvas>
 <div id="hud"><div id="flies"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><ellipse cx="6" cy="5" rx="5.5" ry="3.6" fill="#cfeff5" transform="rotate(28 6 5)"/><ellipse cx="14" cy="5" rx="5.5" ry="3.6" fill="#cfeff5" transform="rotate(-28 14 5)"/><ellipse cx="10" cy="11" rx="5" ry="6" fill="#ffd23e"/></svg><span id="fl">0</span></div><div id="score" hidden>0</div></div>
 <button id="snd" aria-label="Réglages"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
-<div id="home"><h1 aria-label="Don't Feed the Croc"><span>Don't Feed</span><span>the Croc</span></h1><p id="how">Garde le doigt appuyé pour t'accrocher. Lâche pour t'envoler.</p>
+<div id="home"><button id="inst" hidden><img src="icon-180.png" alt="" width="34" height="34">Installer</button><h1 aria-label="Don't Feed the Croc"><span>Don't Feed</span><span>the Croc</span></h1><p id="how">Garde le doigt appuyé pour t'accrocher. Lâche pour t'envoler.</p>
 <div id="foot"><div class="mis" id="mis1"></div><button id="shopB">Grenouilles</button></div></div>
 <div class="wrap" id="over" hidden><div class="card"><h2 id="ot"></h2><div class="num" id="os"></div><p id="ob"></p><div class="mis" id="mis2"></div><button class="go" id="again">Rejouer</button><div class="two"><button id="shopO">Grenouilles</button></div></div></div>
 <div class="wrap" id="shop" hidden><div class="card"><h2>Grenouilles</h2><p>Tu as <span id="sf"></span> mouches</p><div id="grid"></div><button class="go" id="close">Retour</button></div></div>
@@ -68,6 +69,8 @@ button.go{background:var(--pink);color:#fff;font-size:20px;width:100%;min-height
 <button class="sw" id="swM" role="switch"><span>Musique</span><i></i></button>
 <button class="sw" id="swV" role="switch" hidden><span>Vibrations</span><i></i></button>
 <button class="go" id="setX">Fermer</button></div></div>
+<div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="Icône du jeu" width="96" height="96"><h2>Installer le jeu</h2>
+<ol id="stp"></ol><p id="alt"></p><button class="go" id="instX">Fermer</button></div></div>
 <div id="pause" hidden><span>Pause. Touche pour continuer</span></div>
 <script>
 {
@@ -414,7 +417,7 @@ function draw(){
   /* aide des premières parties */
   if(save.runs<3&&(mode==='fly'||mode==='hang')&&score<4){
     const s=mode==='hang'?(fr.th>.55&&fr.v>0?'Lâche !':'Garde appuyé'):hold?'':tg?'Appuie !':'';
-    if(s){g.font='40px "Titan One",Nunito,sans-serif';g.lineWidth=9;g.strokeStyle='#0c3b3a';g.strokeText(s,VW/2,790);g.fillStyle=s==='Garde appuyé'?'#fff':'#ffd23e';g.fillText(s,VW/2,790)}
+    if(s){g.textAlign='center';g.font='40px "Titan One",Nunito,sans-serif';g.lineWidth=9;g.strokeStyle='#0c3b3a';g.strokeText(s,VW/2,790);g.fillStyle=s==='Garde appuyé'?'#fff':'#ffd23e';g.fillText(s,VW/2,790)}
   }
 }
 
@@ -458,6 +461,14 @@ $('over').onclick=e=>{if(e.target.closest('button'))return;wake();if(performance
 const sw=()=>{$('swS').setAttribute('aria-checked',save.sfx);$('swM').setAttribute('aria-checked',save.mus);$('swV').setAttribute('aria-checked',save.vib);$('swV').hidden=!canVib};
 const flip=k=>()=>{save[k]=!save[k];sw();wake();store();snd.tap()};
 $('swS').onclick=flip('sfx');$('swM').onclick=flip('mus');$('swV').onclick=()=>{flip('vib')();buzz('medium')};
+/* installation : seulement sur la page web du jeu, pas dans l'application ni une fois installé */
+const ios=/iPhone|iPad/.test(navigator.userAgent),alone=navigator.standalone||matchMedia('(display-mode:standalone)').matches;let ask=null;
+$('inst').hidden=!!app||alone||!document.querySelector('link[rel=manifest]');
+$('stp').innerHTML=(ios?['Touche <b>Partager</b>, le carré avec une flèche vers le haut. Il est parfois dans le menu <b>•••</b>.','Descends et touche <b>Sur l\'écran d\'accueil</b>.','Touche <b>Ajouter</b>.']:['Ouvre le menu du navigateur.','Choisis <b>Installer</b> ou <b>Ajouter à l\'écran d\'accueil</b>.']).map(x=>`<li>${x}</li>`).join('');
+$('alt').textContent=ios?'Tu ne vois pas ce choix ? Ouvre cette page dans Safari.':'';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+$('inst').onclick=()=>{wake();snd.tap();if(ask){ask.prompt();ask=null}else $('how2').hidden=false};
+$('instX').onclick=()=>{$('how2').hidden=true};$('how2').onclick=e=>{if(e.target===$('how2'))$('how2').hidden=true};
 $('snd').onclick=()=>{wake();snd.tap();sw();$('set').hidden=false};
 $('setX').onclick=()=>{snd.tap();$('set').hidden=true};
 $('set').onclick=e=>{if(e.target===$('set'))$('set').hidden=true};
@@ -468,7 +479,7 @@ cv.addEventListener('pointerdown',e=>{if(pid!==null||mode==='dead')return;pid=e.
 for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{wake();if(e.pointerId!==pid)return;pid=null;lift()});
 for(const n of ['touchstart','touchmove'])cv.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||e.target.tagName==='BUTTON')return;e.preventDefault();wake();if(!$('shop').hidden||!$('set').hidden)return;if(!$('over').hidden){if(performance.now()-overAt>400)again();return}if(mode!=='dead')press()});
+addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||e.target.tagName==='BUTTON')return;e.preventDefault();wake();if(!$('shop').hidden||!$('set').hidden||!$('how2').hidden)return;if(!$('over').hidden){if(performance.now()-overAt>400)again();return}if(mode!=='dead')press()});
 addEventListener('keyup',e=>{if(e.code==='Space')lift()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='fly'||mode==='hang')){paused=true;pid=null;hold=false;armed=false;$('pause').hidden=false}});
 
