@@ -37,7 +37,7 @@ final class Tests: XCTestCase {
         toucher(web.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Confidentialité'")).firstMatch)
         XCTAssertTrue(web.links["Politique complète"].waitForExistence(timeout: 10))
         photo("2b-confidentialite")
-        toucher(web.buttons.matching(identifier: "Fermer").allElementsBoundByIndex.last!)
+        toucher(web.buttons.matching(NSPredicate(format: "label == 'Fermer'")).allElementsBoundByIndex.last!)
         sleep(1)
         toucher(web.buttons["Fermer"])
         sleep(1)
