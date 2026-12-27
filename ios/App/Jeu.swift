@@ -72,9 +72,13 @@ final class Pont: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         }
     }
 
-    // Le jeu ne va jamais sur internet.
+    // Le jeu ne va jamais sur internet. Les pages d'aide et de confidentialité s'ouvrent dans Safari, si on touche le lien.
     func webView(_ v: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        decisionHandler(a.request.url?.scheme == "croc" ? .allow : .cancel)
+        guard let url = a.request.url else { return decisionHandler(.cancel) }
+        if a.navigationType == .linkActivated, url.scheme == "https", url.host == "aki1246.github.io" {
+            UIApplication.shared.open(url)
+        }
+        decisionHandler(url.scheme == "croc" ? .allow : .cancel)
     }
 
     // iOS peut fermer la page en arrière-plan : on la relance, avec la dernière sauvegarde.

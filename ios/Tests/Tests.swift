@@ -34,6 +34,11 @@ final class Tests: XCTestCase {
         sleep(1)
         XCTAssertEqual(musique.value as? String, "0")
         photo("2-reglages")
+        toucher(web.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Confidentialité'")).firstMatch)
+        XCTAssertTrue(web.links["Politique complète"].waitForExistence(timeout: 10))
+        photo("2b-confidentialite")
+        toucher(web.buttons.matching(identifier: "Fermer").allElementsBoundByIndex.last!)
+        sleep(1)
         toucher(web.buttons["Fermer"])
         sleep(1)
 
