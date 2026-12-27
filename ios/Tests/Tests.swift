@@ -10,6 +10,7 @@ final class Tests: XCTestCase {
 
     func testJouerReglerRelancer() {
         let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
         app.launch()
         let web = app.webViews.firstMatch
         XCTAssertTrue(web.waitForExistence(timeout: 30))

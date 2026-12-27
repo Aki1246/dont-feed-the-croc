@@ -14,7 +14,8 @@ jobs:
       - name: Préparer le projet
         run: |
           xcodebuild -version
-          which xcodegen || brew install xcodegen
+          curl -fsSL -o /tmp/x.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q /tmp/x.zip -d /tmp && echo /tmp/xcodegen/bin >> "$GITHUB_PATH" || brew install xcodegen
+          export PATH=/tmp/xcodegen/bin:$PATH
           ios/preparer.sh
           cd ios && xcodegen generate
       - name: Compiler pour un vrai iPhone (sans signature)
