@@ -8,8 +8,6 @@ permissions:
 jobs:
   fabriquer:
     runs-on: macos-26-intel
-    permissions:
-      contents: write
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -25,25 +23,18 @@ jobs:
           cd ios
           xcodebuild archive -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination 'generic/platform=iOS' -archivePath build/jeu.xcarchive CODE_SIGNING_ALLOWED=NO -quiet
           ls -la build/jeu.xcarchive/Products/Applications/*.app build/jeu.xcarchive/Products/Applications/*.app/Jeu
-      - name: Projet prêt à ouvrir dans Xcode
+      # ios/mac : projet simple écrit à la main, donné à ouvrir sur un Mac sans XcodeGen
+      - name: Vérifier le projet donné pour le Mac
         run: |
-          mkdir -p /tmp/mac/DontFeedTheCroc
-          cp -R ios/App ios/Tests ios/DontFeedTheCroc.xcodeproj /tmp/mac/DontFeedTheCroc/
-          cd /tmp/mac && zip -qry DontFeedTheCroc-Mac.zip DontFeedTheCroc
-      - uses: actions/upload-artifact@v4
-        with:
-          name: projet-mac
-          path: /tmp/mac/DontFeedTheCroc-Mac.zip
-      # Branche « mac » : seulement le projet, à télécharger en un clic sans compte GitHub
-      - name: Mettre le projet à télécharger
-        run: |
-          DEPOT="$(git remote get-url origin)"
-          CLE="$(git config --get http.https://github.com/.extraheader || true)"
-          cd /tmp/mac/DontFeedTheCroc
-          git init -q -b mac
-          git add -A -f
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Projet Xcode ${GITHUB_SHA::7}"
-          git -c http.https://github.com/.extraheader="$CLE" push -f "$DEPOT" mac
+          D=/tmp/mac/DontFeedTheCroc
+          mkdir -p $D/DontFeedTheCroc.xcodeproj
+          cp -R ios/App $D/App
+          cp ios/mac/Info.plist $D/App/Info.plist
+          cp ios/mac/project.pbxproj $D/DontFeedTheCroc.xcodeproj/
+          cd $D
+          xcodebuild -list
+          xcodebuild build -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet
+          ls /tmp/dd/Build/Products/*/DontFeedTheCroc.app /tmp/dd/Build/Products/*/DontFeedTheCroc.app/Jeu
   tester:
     runs-on: macos-26-intel
     timeout-minutes: 60
@@ -63,7 +54,10 @@ jobs:
           xcodebuild test -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination "id=$ID" -resultBundlePath build/test.xcresult -quiet
       - name: Extraire les captures
         if: always()
-        run: cd ios && xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/captures
+        run: |
+          cd ios
+          xcrun xcresulttool get test-results tests --path build/test.xcresult | grep -A3 '"Failure Message"\|"result"' || true
+          xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/captures
       - uses: actions/upload-artifact@v4
         if: always()
         with:

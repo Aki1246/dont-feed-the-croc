@@ -8,6 +8,11 @@ final class Tests: XCTestCase {
         add(a)
     }
 
+    /// Touche l'endroit lui-même : le décor bouge tout le temps, et « tap » attend un écran immobile.
+    private func toucher(_ e: XCUIElement) {
+        e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    }
+
     func testJouerReglerRelancer() {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR"]
@@ -20,16 +25,16 @@ final class Tests: XCTestCase {
         photo("1-accueil")
 
         // Couper la musique
-        reglages.tap()
+        toucher(reglages)
         let musique = web.switches["Musique"]
         XCTAssertTrue(musique.waitForExistence(timeout: 10))
         XCTAssertEqual(musique.value as? String, "1")
         XCTAssertTrue(web.switches["Vibrations"].exists)
-        musique.tap()
+        toucher(musique)
         sleep(1)
         XCTAssertEqual(musique.value as? String, "0")
         photo("2-reglages")
-        web.buttons["Fermer"].tap()
+        toucher(web.buttons["Fermer"])
         sleep(1)
 
         // Jouer une partie jusqu'à la chute
@@ -45,7 +50,7 @@ final class Tests: XCTestCase {
         app.launch()
         XCTAssertTrue(reglages.waitForExistence(timeout: 30))
         sleep(4)
-        reglages.tap()
+        toucher(reglages)
         XCTAssertTrue(musique.waitForExistence(timeout: 10))
         XCTAssertEqual(musique.value as? String, "0")
         photo("5-relance")
