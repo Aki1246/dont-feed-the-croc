@@ -55,7 +55,10 @@ button.go{background:var(--pink);color:#fff;font-size:20px;width:100%;min-height
 #pause{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
 #pause span{background:var(--paper);border-radius:20px;padding:14px 22px}
 @media(prefers-reduced-motion:reduce){.card,#home h1 b,#home #how,#home #foot,#flies,#snd{animation:none!important}#home{transition:none}}
-@media(max-height:600px){#home{padding-top:calc(44px + var(--st))}.card .num{font-size:60px}}
+button{transition:transform .09s}button:active{transform:scale(.93)}#inst:active{transform:translateX(-50%) scale(.93)}
+@media(min-width:700px) and (min-height:700px){.card{max-width:460px;padding:30px}#foot{max-width:520px}#foot button{min-height:64px;font-size:19px}#home p{font-size:19px;max-width:420px}#home h1{font-size:104px}#home h1{margin-top:20px}}
+@media(max-height:600px){#home h1{font-size:42px}.card .num{font-size:60px}}
+@media(max-height:480px){#home h1{font-size:44px}#home h1 span{display:inline-block;margin:0 6px}#home p{max-width:none;margin-top:6px}#score{font-size:44px}.wrap .card{max-width:520px;padding:14px 18px}.card h2{font-size:24px}.card .num{font-size:44px}#mis2{display:none}}
 </style></head><body>
 <canvas id="c" role="img" aria-label="Jeu : une grenouille se balance de fleur en fleur au-dessus d'un lagon"></canvas>
 <div id="hud"><div id="flies"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><ellipse cx="6" cy="5" rx="5.5" ry="3.6" fill="#cfeff5" transform="rotate(28 6 5)"/><ellipse cx="14" cy="5" rx="5.5" ry="3.6" fill="#cfeff5" transform="rotate(-28 14 5)"/><ellipse cx="10" cy="11" rx="5" ry="6" fill="#ffd23e"/></svg><span id="fl">0</span></div><div id="score" hidden>0</div></div>
@@ -69,7 +72,7 @@ button.go{background:var(--pink);color:#fff;font-size:20px;width:100%;min-height
 <button class="sw" id="swS" role="switch"><span>Sons du jeu</span><i></i></button>
 <button class="sw" id="swM" role="switch"><span>Musique</span><i></i></button>
 <button class="sw" id="swV" role="switch" hidden><span>Vibrations</span><i></i></button>
-<button class="go" id="setX">Fermer</button><p id="ver">Version 11</p></div></div>
+<button class="go" id="setX">Fermer</button><p id="ver">Version 12</p></div></div>
 <div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="Icône du jeu" width="96" height="96"><h2>Installer le jeu</h2>
 <ol id="stp"></ol><p id="alt"></p><button class="go" id="instX">Fermer</button></div></div>
 <div id="probe" style="position:fixed;visibility:hidden;width:0;height:var(--st)"></div>
@@ -132,7 +135,7 @@ const PAL=[['#38b6b0','#ffe9ad','#86cfae','#3f9f83','#1c6e5e','#2aa59b','#0d5c5a
 /* ---------- état ---------- */
 let W=1,H=1,S=1,VW=1,VH=1,cam=0,camY=0,t=0,shake=0;
 let mode='idle',hold=false,armed=false,paused=false,deadT=0;
-let F,fr,flies,wasps,pads,parts,texts,score,run,croc,pal=0,stageBest,trail,streak=0,bubbles,intro=9,wipe=0,idle=0;
+let F,fr,flies,wasps,pads,parts,texts,score,run,croc,pal=0,stageBest,trail,streak=0,bubbles,touch=null,intro=9,wipe=0,idle=0;
 const flower=i=>F[i-1];
 function gen(){
   const i=F.length+1,p=F[F.length-1],easy=i<6;
@@ -280,6 +283,7 @@ function step(dt){
   for(const p of pads)if(p.hit)p.hit+=dt;
   for(const p of parts){p.t-=dt;p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}parts=parts.filter(p=>p.t>0);
   for(const x of texts)x.t+=dt;texts=texts.filter(x=>x.t<1.3);
+  if(touch){touch.t+=dt;if(!touch.on&&touch.t>.3)touch=null}
   fr.sq=max(0,fr.sq-dt*4);fr.blink-=dt;if(fr.blink<-.12)fr.blink=rnd(1.5,4);
   if(mode==='fly'){
     fr.vy+=G*dt;fr.vx*=1-.05*dt;fr.x+=fr.vx*dt;fr.y+=fr.vy*dt;
@@ -464,6 +468,7 @@ function draw(){
   g.restore();
   /* feuillage du haut */
   for(let i=floor(cam/52)-2;i*52-cam<VW+90;i++){const x=i*52-cam;leaf(x,top0-26,92+hash(i)*46,PI/2+(hash(i+3)-.5)*1.3,i%2?'#1f7a45':'#17603a',.3)}
+  if(touch){const q=min(1,touch.t/.3);g.strokeStyle='#ffffff';g.lineWidth=5;g.globalAlpha=(1-q)*.75;g.beginPath();g.arc(touch.x,touch.y,26+q*52,0,7);g.stroke();if(touch.on){g.globalAlpha=.16;g.fillStyle='#ffffff';el(touch.x,touch.y,46,46)}g.globalAlpha=1}
   if(flat){for(let i=floor(cam/38)-2;i*38-cam<VW+70;i++)leaf(i*38-cam,top0-14,54+hash(i+90)*34,PI/2+(hash(i+91)-.5)*1.1,BAR,.42);g.fillStyle=BAR;g.fillRect(-20,top0-30,VW+40,36)}
   /* gueule du croco qui s'ouvre sur le jeu */
   const k=intro<9?1-clamp((intro-.3)/.55,0,1)**2*(3-2*clamp((intro-.3)/.55,0,1)):wipe*wipe*.8;
@@ -535,8 +540,16 @@ $('set').onclick=e=>{if(e.target===$('set'))$('set').hidden=true};
 
 /* ---------- doigt et clavier ---------- */
 let pid=null;
-cv.addEventListener('pointerdown',e=>{if(pid!==null||mode==='dead')return;pid=e.pointerId;try{cv.setPointerCapture(pid)}catch{}wake();press()});
-for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{wake();if(e.pointerId!==pid)return;pid=null;lift()});
+
+cv.addEventListener('pointerdown',e=>{
+  touch={x:e.clientX/S,y:e.clientY/S+1000-VH,t:0,on:true};
+  if(mode==='dead'){if(deadT>BITE+.15&&$('over').hidden){wake();finish()}return}
+  if(pid!==null)lift();
+  pid=e.pointerId;try{cv.setPointerCapture(pid)}catch{}wake();press()});
+for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{wake();if(e.pointerId!==pid)return;pid=null;if(touch)touch.on=false;lift()});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===pid&&touch){touch.x=e.clientX/S;touch.y=e.clientY/S+1000-VH}});
+/* petite vibration sur les boutons */
+document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button'))buzz('light')});
 for(const n of ['touchstart','touchmove'])cv.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||e.target.tagName==='BUTTON')return;e.preventDefault();wake();if(!$('shop').hidden||!$('set').hidden||!$('how2').hidden||!$('mp').hidden)return;if(!$('over').hidden){if(performance.now()-overAt>400)again();return}if(mode!=='dead')press()});
@@ -548,12 +561,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='f
 function size(){
   W=innerWidth||1;H=innerHeight||1;const st=parseFloat(getComputedStyle($('probe')).height)||0;
   if(alone&&st>0&&H>W)H=max(H,screen.height);document.documentElement.style.setProperty('--h',H+'px');flat=!!(ios&&alone&&st===0&&!app&&H>W);
-  const d=min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;S=min(H/1000,W/460);VW=W/S;VH=H/S}
+  const d=min(sharp,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;S=min(H/1000,W/460);VW=W/S;VH=H/S}
 addEventListener('resize',size);
-let frame=0,last=0,acc=0,auto=true;const DT=1/120;
+let sharp=2,slow=0,frame=0,last=0,acc=0,auto=true;const DT=1/120;
 function loop(n){
-  requestAnimationFrame(loop);const e=min(.05,(n-last)/1000||0);last=n;if(!auto)return;
-  if(!paused){const slow=save.runs<2&&score<3&&mode==='hang'?.6:1;acc+=e*slow;while(acc>=DT){step(DT);acc-=DT}}
+  requestAnimationFrame(loop);let e=min(.05,(n-last)/1000||0);last=n;if(!auto)return;
+  for(const k of [1/60,1/120])if(abs(e-k)<.0022)e=k;
+  slow+=((e>.024?1:0)-slow)*.02;if(slow>.6&&sharp>1.2){sharp-=.4;slow=0;size()}
+  if(!paused){const calmer=save.runs<2&&score<3&&mode==='hang'?.6:1;acc+=e*calmer;while(acc>=DT){step(DT);acc-=DT}}
   draw();if(++frame%20===1)tint();
 }
 function start(d){load(d);size();sw();if(app)wake();home();intro=calm?9:0;requestAnimationFrame(loop)}
