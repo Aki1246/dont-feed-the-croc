@@ -51,10 +51,13 @@ jobs:
           ios/preparer.sh
           cd ios && xcodegen generate
       - name: Tester sur un iPhone simulé
+        timeout-minutes: 40
+        shell: bash -eo pipefail {0}
         run: |
           cd ios
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[x for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')];p=[x for x in l if 'Pro' in x['name'] and 'Max' not in x['name']];x=(p or l)[-1];print(x['name'],file=sys.stderr);print(x['udid'])")
-          xcodebuild test -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination "id=$ID" -resultBundlePath build/test.xcresult -quiet
+          xcrun simctl bootstatus "$ID" -b
+          xcodebuild test -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination "id=$ID" -resultBundlePath build/test.xcresult -test-timeouts-enabled YES -maximum-test-execution-time-allowance 900 | grep -E "^ +t =|error|Test Case|TEST" | cut -c1-200
       - name: Extraire les captures
         if: always()
         run: |
