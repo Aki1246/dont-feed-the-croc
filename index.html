@@ -84,7 +84,7 @@ button{transition:transform .09s}button:active{transform:scale(.93)}
 <button class="sw" id="swM" role="switch"><span data-t="mus"></span><i></i></button>
 <button class="sw" id="swV" role="switch" hidden><span><span data-t="vib"></span><small id="vibN" hidden></small></span><i></i></button>
 <label class="sw"><span data-t="lang"></span><select id="lng"></select></label></div>
-<button class="go" id="setX" data-t="close"></button><p id="ver">Version 16</p></div></div>
+<button class="go" id="setX" data-t="close"></button><p id="ver">Version 16.1</p></div></div>
 <div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="" width="96" height="96"><h2 data-t="inst2"></h2>
 <div class="bd"><ol id="stp"></ol><p id="alt"></p></div><button class="go" id="instX" data-t="close"></button></div></div>
 <div class="wrap" id="rk" hidden><div class="card"><h2 data-t="rank"></h2><p id="rkN"></p><ol class="mis bd" id="rkL"></ol><button class="go" id="rkX" data-t="close"></button></div></div>
@@ -588,7 +588,7 @@ function draw(){
   const k=intro<9?1-clamp((intro-.3)/.55,0,1)**2*(3-2*clamp((intro-.3)/.55,0,1)):wipe*wipe*.8;
   if(k>0&&!calm)jaws(k,top0);
   /* barre d'état opaque : sa couleur se fond dans le feuillage, sans bord visible */
-  if(flat){const n=300,q=g.createLinearGradient(0,top0,0,top0+n);for(let i=0;i<=12;i++){const x=clamp((i/12-.3)/.7,0,1);q.addColorStop(i/12,`rgba(13,92,90,${(1-x*x*(3-2*x)).toFixed(3)})`)}g.fillStyle=q;g.fillRect(-20,top0-1,VW+40,n+1)}
+  if(flat){const n=300,q=g.createLinearGradient(0,top0,0,top0+n);for(let i=0;i<=12;i++){const x=clamp((i/12-.3)/.7,0,1);q.addColorStop(i/12,`rgba(13,92,90,${(1-x*x*(3-2*x)).toFixed(3)})`)}g.fillStyle=q;g.fillRect(-30,top0-60,VW+60,n+60)} /* dépasse largement : l'écran tremble à la chute */
   /* aide des premières parties */
   if(save.runs<3&&(mode==='fly'||mode==='hang')&&score<4){
     const k=mode==='hang'?(fr.th>.55&&fr.v>0?'release':'hold'):hold?'':tg?'press':'';
