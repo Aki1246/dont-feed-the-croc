@@ -20,7 +20,7 @@ h1,h2,#score,.num{font-family:"Titan One",Nunito,sans-serif;font-weight:400;marg
 #hud{position:fixed;inset:calc(12px + var(--st)) 16px auto;pointer-events:none;color:#fff;text-align:center}
 #score{font-size:64px;text-shadow:0 4px 0 #0c3b3a88}
 #flies{position:absolute;left:0;top:4px;display:flex;gap:6px;align-items:center;background:#0c3b3acc;padding:6px 12px;border-radius:20px}
-#snd{position:fixed;right:16px;top:calc(12px + var(--st));z-index:5}#set,#how2,#mp,#rk{z-index:6}#rkB{position:fixed;right:72px;top:calc(12px + var(--st));z-index:5}#snd[hidden]~#rkB{display:none}#snd,#rkB{padding:8px 11px;display:grid;place-items:center}
+#snd{position:fixed;right:16px;top:calc(12px + var(--st));z-index:5}#set,#how2,#mp,#rk{z-index:6}#law{z-index:7}#lawT{text-align:left;margin:12px 0;font-size:15px}.card #lawT p{margin:0 0 12px}#lawT a{color:#b3174f;font-weight:900;display:inline-block;padding:10px 0}#rkB{position:fixed;right:72px;top:calc(12px + var(--st));z-index:5}#snd[hidden]~#rkB{display:none}#snd,#rkB{padding:8px 11px;display:grid;place-items:center}
 #home #inst{margin-top:10px;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;animation:pop .4s cubic-bezier(.2,1.5,.4,1) 2.2s backwards}#home.fast #inst{animation-delay:.15s}#inst img{border-radius:9px}#how2 img{border-radius:22px}#how2 ol{text-align:left;margin:12px 0;padding-left:24px}#how2 li{margin:8px 0}#alt{font-size:15px;margin-bottom:14px!important}
 .sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;background:#d8f0d2;margin:12px 0;padding:8px 16px;font-size:18px}
 .sw small{display:block;font-size:13px;font-weight:700;line-height:1.2;text-align:left}.sw>span{text-align:left}.sw i{flex:none}label.sw{border-radius:18px;font-weight:900;margin:12px 0 18px}#lng{font:900 17px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:14px;min-height:46px;padding:6px 12px;max-width:60%}
@@ -83,11 +83,13 @@ button{transition:transform .09s}button:active{transform:scale(.93)}
 <button class="sw" id="swS" role="switch"><span data-t="sfx"></span><i></i></button>
 <button class="sw" id="swM" role="switch"><span data-t="mus"></span><i></i></button>
 <button class="sw" id="swV" role="switch" hidden><span><span data-t="vib"></span><small id="vibN" hidden></small></span><i></i></button>
-<label class="sw"><span data-t="lang"></span><select id="lng"></select></label></div>
-<button class="go" id="setX" data-t="close"></button><p id="ver">Version 16.1</p></div></div>
+<label class="sw"><span data-t="lang"></span><select id="lng"></select></label>
+<button class="sw" id="lawB"><span data-t="law"></span><span aria-hidden="true">›</span></button></div>
+<button class="go" id="setX" data-t="close"></button><p id="ver">Version 16.2</p></div></div>
 <div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="" width="96" height="96"><h2 data-t="inst2"></h2>
 <div class="bd"><ol id="stp"></ol><p id="alt"></p></div><button class="go" id="instX" data-t="close"></button></div></div>
 <div class="wrap" id="rk" hidden><div class="card"><h2 data-t="rank"></h2><p id="rkN"></p><ol class="mis bd" id="rkL"></ol><button class="go" id="rkX" data-t="close"></button></div></div>
+<div class="wrap" id="law" hidden><div class="card"><h2 data-t="lawh"></h2><div class="bd" id="lawT"></div><button class="go" id="lawX" data-t="close"></button></div></div>
 <div id="probe" style="position:fixed;visibility:hidden;width:0;height:var(--st)"></div>
 <div id="pause" hidden><span data-t="pause"></span></div>
 <script>
@@ -115,6 +117,13 @@ const WORDS={
 "mus":["Musique", "Music", "Musik", "Musica", "Música", "Музыка"],
 "vib":["Vibrations", "Vibration", "Vibration", "Vibrazione", "Vibración", "Вибрация"],
 "vibn":["iPhone récent : seulement dans l'application", "Recent iPhones: only in the app", "Neuere iPhones: nur in der App", "iPhone recenti: solo nell'app", "iPhone recientes: solo en la app", "Новые iPhone: только в приложении"],
+"law":["Confidentialité", "Privacy", "Datenschutz", "Privacy", "Privacidad", "Приватность"],
+"lawh":["Confidentialité", "Privacy", "Datenschutz", "Privacy", "Privacidad", "Приватность"],
+"l1":["Ce jeu ne collecte aucune donnée personnelle. Pas de compte, pas de publicité, pas de suivi, pas d'achat.", "This game does not collect any personal data. No account, no ads, no tracking, no purchases.", "Dieses Spiel sammelt keine persönlichen Daten. Kein Konto, keine Werbung, kein Tracking, keine Käufe.", "Questo gioco non raccoglie dati personali. Nessun account, nessuna pubblicità, nessun tracciamento, nessun acquisto.", "Este juego no recopila datos personales. Sin cuenta, sin anuncios, sin seguimiento, sin compras.", "Игра не собирает личные данные. Без аккаунта, рекламы, слежки и покупок."],
+"l2":["Tes scores, tes mouches et tes réglages restent sur cet appareil. Si tu supprimes le jeu, ils sont effacés.", "Your scores, flies and settings stay on this device. If you delete the game, they are erased.", "Deine Punkte, Fliegen und Einstellungen bleiben auf diesem Gerät. Wenn du das Spiel löschst, werden sie gelöscht.", "I tuoi punteggi, le mosche e le impostazioni restano su questo dispositivo. Se elimini il gioco, vengono cancellati.", "Tus puntos, moscas y ajustes se quedan en este dispositivo. Si borras el juego, se eliminan.", "Очки, мухи и настройки хранятся только на этом устройстве. Если удалить игру, они сотрутся."],
+"l3":["Politique complète", "Full policy", "Vollständige Erklärung", "Informativa completa", "Política completa", "Полный текст"],
+"l4":["Aide et contact", "Help and contact", "Hilfe und Kontakt", "Aiuto e contatti", "Ayuda y contacto", "Помощь и контакты"],
+"l5":["Polices", "Fonts", "Schriften", "Font", "Fuentes", "Шрифты"],
 "lang":["Langue", "Language", "Sprache", "Lingua", "Idioma", "Язык"],
 "inst":["Installer", "Install", "Installieren", "Installa", "Instalar", "Установить"],
 "inst2":["Installer le jeu", "Install the game", "Spiel installieren", "Installa il gioco", "Instalar el juego", "Установить игру"],
@@ -377,7 +386,8 @@ function letGo(boost=1){
 }
 function press(){
   if(paused){paused=false;$('pause').hidden=true;return}
-  if(mode==='idle'){if(!$('home').hidden)say(tx('go'),fr.x+90,470,1);intro=9;mode='fly';burst(0,640,10,'#fff',220,80);fr.vx=230;fr.vy=-560;fr.sq=1;$('home').classList.add('bye');document.body.classList.add('seen');setTimeout(()=>{if(mode!=='idle')$('home').hidden=true},230);$('score').hidden=false;$('score').textContent=0;$('snd').hidden=true;snd.start();snd.fly()}
+  if(mode==='idle'){if(!$('home').hidden){say(tx('go'),fr.x+90,470,1);texts[texts.length-1].t=.55} /* court : laisse la place à « Parfait » */
+  intro=9;mode='fly';burst(0,640,10,'#fff',220,80);fr.vx=230;fr.vy=-560;fr.sq=1;$('home').classList.add('bye');document.body.classList.add('seen');setTimeout(()=>{if(mode!=='idle')$('home').hidden=true},230);$('score').hidden=false;$('score').textContent=0;$('snd').hidden=true;snd.start();snd.fly()}
   hold=true;armed=true;
 }
 function lift(){hold=false;armed=false;if(mode==='hang')letGo()}
@@ -536,8 +546,8 @@ function drawCroc(){
   const s=croc.snap,up=s>0?sin(min(1,(1-s)*1.7)*PI)*150:0,x=croc.x;
   g.save();
   if(up>4){g.beginPath();g.rect(x-300,WATER-400,600,404);g.clip();
-    const j=clamp((s-.45)*3,0,1)*.6+.05;g.translate(x,WATER+110-up*1.25);
-    for(const d of [-1,1]){g.save();g.scale(d,1);g.rotate(j);g.fillStyle='#2c6e49';g.beginPath();g.moveTo(0,90);g.lineTo(0,-60);g.quadraticCurveTo(20,-78,38,-52);g.lineTo(56,90);g.fill();g.fillStyle='#4c956c';g.beginPath();g.moveTo(20,90);g.lineTo(22,-60);g.quadraticCurveTo(34,-66,38,-52);g.lineTo(56,90);g.fill();g.fillStyle='#fff';for(let k=0;k<5;k++){g.beginPath();g.moveTo(1,-54+k*24);g.lineTo(-12,-44+k*24);g.lineTo(1,-34+k*24);g.fill()}g.restore()}
+    const j=clamp((s-.68)*7,0,1)*.62;g.translate(x,WATER+110-up*1.25);
+    for(const d of [-1,1]){g.save();g.scale(d,1);g.translate(9,90);g.rotate(j);g.translate(0,-90);g.fillStyle='#2c6e49';g.beginPath();g.moveTo(0,90);g.lineTo(0,-60);g.quadraticCurveTo(20,-78,38,-52);g.lineTo(56,90);g.fill();g.fillStyle='#4c956c';g.beginPath();g.moveTo(20,90);g.lineTo(22,-60);g.quadraticCurveTo(34,-66,38,-52);g.lineTo(56,90);g.fill();g.fillStyle='#fff';for(let k=0;k<5;k++){const z=k*24+d*6;g.beginPath();g.moveTo(1,-48+z);g.lineTo(-15,-38+z);g.lineTo(1,-28+z);g.fill()}g.restore()}
   }else{const y=WATER+1+sin(t*2)*3;g.translate(x,y);g.scale(1.25,1.25);g.fillStyle='#0c3b3a40';el(10,12,86,8);g.fillStyle='#2c6e49';g.beginPath();g.moveTo(-62,8);g.quadraticCurveTo(-50,-9,-20,-7);g.lineTo(50,-1);g.quadraticCurveTo(62,-11,74,-3);g.quadraticCurveTo(82,2,80,8);g.fill();
     g.fillStyle='#4c956c';for(let k=0;k<4;k++){g.beginPath();g.moveTo(-100+k*14,8);g.lineTo(-93+k*14,-5-k);g.lineTo(-86+k*14,8);g.fill()}
     /* les yeux suivent la grenouille et s'ouvrent grand quand elle descend */
@@ -665,6 +675,9 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
 $('inst').onclick=()=>{wake();snd.tap();if(ask){ask.prompt();ask=null}else $('how2').hidden=false};
 $('instX').onclick=()=>{$('how2').hidden=true};$('how2').onclick=e=>{if(e.target===$('how2'))$('how2').hidden=true};
 $('snd').onclick=()=>{wake();snd.tap();sw();$('set').hidden=false};
+const SITE='https://aki1246.github.io/dont-feed-the-croc/';
+$('lawB').onclick=()=>{wake();snd.tap();const l=LANGS[li][0];$('lawT').innerHTML=`<p>${tx('l1')}</p><p>${tx('l2')}</p><a href="${SITE}privacy.html?lang=${l}">${tx('l3')}</a><br><a href="${SITE}support.html?lang=${l}">${tx('l4')}</a><p>${tx('l5')} : Nunito © 2014 The Nunito Project Authors. Titan One © 2011 Rodrigo Fuenzalida. SIL Open Font License 1.1.</p>`;$('law').hidden=false};
+$('lawX').onclick=()=>{snd.tap();$('law').hidden=true};$('law').onclick=e=>{if(e.target===$('law'))$('law').hidden=true};
 $('setX').onclick=()=>{snd.tap();$('set').hidden=true};
 $('set').onclick=e=>{if(e.target===$('set'))$('set').hidden=true};
 
@@ -684,7 +697,7 @@ for(const n of ['touchstart','touchmove'])cv.addEventListener(n,e=>e.preventDefa
 document.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||e.target.tagName==='BUTTON')return;e.preventDefault();wake();if(!$('shop').hidden||!$('set').hidden||!$('how2').hidden||!$('mp').hidden||!$('rk').hidden)return;if(!$('over').hidden){if(performance.now()-overAt>400)again();return}if(mode!=='dead')press()});
 addEventListener('keyup',e=>{if(e.code==='Space')lift()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='fly'||mode==='hang')){paused=true;pid=null;hold=false;armed=false;$('pause').hidden=false}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)store();if(document.hidden&&(mode==='fly'||mode==='hang')){paused=true;pid=null;hold=false;armed=false;$('pause').hidden=false}});
 
 /* ---------- boucle ---------- */
 /* installé sur iPhone, le jeu passe sous l'heure et l'encoche ; iOS annonce alors parfois une hauteur trop petite */
