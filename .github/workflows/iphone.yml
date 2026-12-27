@@ -8,6 +8,8 @@ permissions:
 jobs:
   fabriquer:
     runs-on: macos-26-intel
+    permissions:
+      contents: write
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +34,16 @@ jobs:
         with:
           name: projet-mac
           path: /tmp/mac/DontFeedTheCroc-Mac.zip
+      # Branche « mac » : seulement le projet, à télécharger en un clic sans compte GitHub
+      - name: Mettre le projet à télécharger
+        run: |
+          DEPOT="$(git remote get-url origin)"
+          CLE="$(git config --get http.https://github.com/.extraheader || true)"
+          cd /tmp/mac/DontFeedTheCroc
+          git init -q -b mac
+          git add -A -f
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Projet Xcode ${GITHUB_SHA::7}"
+          git -c http.https://github.com/.extraheader="$CLE" push -f "$DEPOT" mac
   tester:
     runs-on: macos-26-intel
     timeout-minutes: 60
