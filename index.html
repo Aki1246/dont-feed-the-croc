@@ -80,8 +80,8 @@ const SKINS=[
  {n:'Abeille',c:160,b:'#ffc928',d:'#d99a00',l:'#fff5c9',k:'#ff8a5c',hat:'bee'},
  {n:'Pirate',c:260,b:'#a56cc1',d:'#74418f',l:'#f3e2fa',k:'#ff9bb0',hat:'pirate'},
  {n:'Reine',c:400,b:'#f4f1e4',d:'#c9c3a8',l:'#ffffff',k:'#ff8fb0',hat:'crown'}];
-const MIS=[['score',5,'Atteins la fleur 5'],['flies',8,'Attrape 8 mouches en une partie'],['pads',1,'Rebondis sur un nénuphar'],['skip',1,'Saute par-dessus une fleur'],['score',12,'Atteins la fleur 12'],['flies',18,'Attrape 18 mouches en une partie'],['skip',3,'Saute 3 fleurs en une partie'],['score',22,'Atteins la fleur 22'],['pads',3,'Rebondis 3 fois en une partie'],['flies',35,'Attrape 35 mouches en une partie'],['score',35,'Atteins la fleur 35'],['skip',6,'Saute 6 fleurs en une partie'],['score',50,'Atteins la fleur 50'],['perf',5,'Fais 5 lâchers parfaits en une partie'],['perf',15,'Fais 15 lâchers parfaits en une partie'],['score',80,'Atteins la fleur 80']];
-const reward=()=>10+save.mis*5;
+const MIS=[['score',5,'Atteins la fleur 5'],['flies',3,'Attrape 3 mouches en une partie'],['pads',1,'Rebondis sur un nénuphar'],['skip',1,'Saute par-dessus une fleur'],['score',12,'Atteins la fleur 12'],['flies',8,'Attrape 8 mouches en une partie'],['skip',3,'Saute 3 fleurs en une partie'],['score',22,'Atteins la fleur 22'],['pads',3,'Rebondis 3 fois en une partie'],['flies',15,'Attrape 15 mouches en une partie'],['score',35,'Atteins la fleur 35'],['skip',6,'Saute 6 fleurs en une partie'],['score',50,'Atteins la fleur 50'],['perf',5,'Fais 5 lâchers parfaits en une partie'],['perf',15,'Fais 15 lâchers parfaits en une partie'],['score',80,'Atteins la fleur 80']];
+const reward=()=>5+save.mis*2;
 /* ciel haut, ciel bas, collines, arbres, roseaux, eau haut, eau bas, astre */
 const PAL=[['#38b6b0','#ffe9ad','#86cfae','#3f9f83','#1c6e5e','#2aa59b','#0d5c5a','#fff6cf'],
 ['#f0607a','#ffd28a','#e88f7a','#a34a66','#5e2747','#d9637a','#6d2850','#fff0b8'],
@@ -101,7 +101,7 @@ function gen(){
   F.push(f);
   if(!p)return;
   const mx=(p.x+f.x)/2,my=(p.y+f.y)/2;
-  if(random()<.62)for(let k=-1;k<2;k++)flies.push({x:mx+k*42,y:my+rnd(80,120)+abs(k)*16,ph:random()*6});
+  if(i===2||random()<.15)flies.push({x:mx+rnd(-30,30),y:my+rnd(75,140),ph:random()*6});
   if(i>5&&i%4===0&&random()<.45)bubbles.push({x:mx,y:my+rnd(-30,60)});
   if(i===3||(i>3&&random()<max(.12,.34-i*.005)))pads.push({x:mx+rnd(-20,20),hit:0});
   else if(i>14&&random()<min(.42,.14+i*.006))wasps.push({x:mx,y0:random()<.7?rnd(680,730):rnd(170,210),y:0,ph:rnd(0,6)});
@@ -172,7 +172,7 @@ function music(){
   const now=ac.currentTime;if(!next){next=now+.05;beat=0}
   while(next<now+.12){const n=TUNE[beat%32],at=max(0,next-now);if(n>=0)wood(392*2**(n/12),.05,at,.28);
     if(beat%4===0){const b=98*2**(BASS[floor(beat/8)%4]/12);tone(b,b,.3,'sine',.13,at,.012);tone(b*2,b*2,.12,'triangle',.03,at)}
-    if(streak>2&&beat%2)air(6000,5000,.04,.05,at,'highpass',.7,.003);beat++;next+=.145}
+    if(streak>4&&beat%2)air(6000,5000,.04,.05,at,'highpass',.7,.003);beat++;next+=.145}
 }
 setInterval(music,40);
 for(const b of ['shopB','shopO','close','again'])$(b).addEventListener('click',()=>{wake();snd.tap()});
@@ -192,7 +192,7 @@ function stick(f){
   fr.v=clamp(max(hypot(fr.vx,fr.vy)*.98,430),0,VMAX);mode='hang';armed=false;
   if(f.i>score){
     const sk=f.i-score-1;score=f.i;run.score=score;
-    if(sk>0&&score>1){run.skip+=sk;gain(2*sk);say('Super saut ! +'+2*sk,f.x,f.y-70,1)}
+    if(sk>0&&score>1){run.skip+=sk;gain(1);say('Super saut ! +1',f.x,f.y-70,1)}
     $('score').textContent=score;
     if(stageBest>0&&score===stageBest+1){say('Record battu !',f.x,f.y-110,1);snd.win();burst(f.x,f.y,26,'#ffd23e',420)}
     while(F.length<score+9)gen();
@@ -203,7 +203,7 @@ function gain(n){run.flies+=n;save.flies+=n;$('fl').textContent=save.flies}
 const sweet=()=>mode==='hang'&&fr.v>0&&fr.th>.6&&fr.th<1;
 function letGo(boost=1){
   const f=fr.f;if(!f)return;f.used=true;fr.f=null;
-  const ok=boost===1&&sweet();if(ok){streak++;run.perf++;burst(fr.x,fr.y,8,'#ffd23e',240);texts=texts.filter(x=>x.big);say(streak===3?'Mouches x2 !':streak>3?'Parfait x'+streak:'Parfait !',fr.x,fr.y-62,streak===3);snd.perf()}else streak=0;
+  const ok=boost===1&&sweet();if(ok){streak++;run.perf++;burst(fr.x,fr.y,8,'#ffd23e',240);texts=texts.filter(x=>x.big);say(streak===5?'Mouches x2 !':streak>1?'Parfait x'+streak:'Parfait !',fr.x,fr.y-62,streak===5);snd.perf()}else streak=0;
   const v=fr.v*boost*(ok?1.07:1);fr.vx=cos(fr.th)*v;fr.vy=-sin(fr.th)*v-(fr.v>0?70:0);fr.sq=1;mode='fly';snd.fly();
 }
 function press(){
@@ -248,7 +248,7 @@ function step(dt){
     if(deadT>1.4&&$('over').hidden)finish();
   }
   if(mode==='fly'||mode==='hang'){
-    for(const b of flies)if(!b.got&&hypot(b.x-fr.x,b.y-fr.y)<52){b.got=1;gain(streak>2?2:1);snd.eat();burst(b.x,b.y,5,'#ffd23e',150)}
+    for(const b of flies)if(!b.got&&hypot(b.x-fr.x,b.y-fr.y)<52){b.got=1;gain(streak>4?2:1);snd.eat();burst(b.x,b.y,5,'#ffd23e',150)}
     fr.safe=max(0,fr.safe-dt);
     for(const b of bubbles)if(!b.got&&!fr.shield&&hypot(b.x-fr.x,b.y-fr.y)<62){b.got=1;fr.shield=true;snd.shield();say('Bulle de secours',b.x,b.y-50)}
     if(!fr.stun&&!fr.safe)for(const w of wasps)if(hypot(w.x-fr.x,w.y-fr.y)<40){if(fr.shield){pop();break}if(mode==='hang'){fr.f.used=true;fr.f=null}mode='fly';fr.stun=true;fr.vx*=.3;fr.vy=-320;snd.hit();shake=calm?0:10;say('Aïe !',fr.x,fr.y-60,1);break}
