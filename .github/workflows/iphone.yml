@@ -1,0 +1,37 @@
+name: Application iPhone
+on:
+  push:
+    branches: [iphone]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fabriquer:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer le projet
+        run: |
+          xcodebuild -version
+          which xcodegen || brew install xcodegen
+          ios/preparer.sh
+          cd ios && xcodegen generate
+      - name: Compiler pour un vrai iPhone (sans signature)
+        run: |
+          cd ios
+          xcodebuild archive -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination 'generic/platform=iOS' -archivePath build/jeu.xcarchive CODE_SIGNING_ALLOWED=NO -quiet
+          ls -la build/jeu.xcarchive/Products/Applications/*.app build/jeu.xcarchive/Products/Applications/*.app/Jeu
+      - name: Tester sur un iPhone simulé
+        run: |
+          cd ios
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[x for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')];p=[x for x in l if 'Pro' in x['name'] and 'Max' not in x['name']];x=(p or l)[-1];print(x['name'],file=sys.stderr);print(x['udid'])")
+          xcodebuild test -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination "id=$ID" -resultBundlePath build/test.xcresult -quiet
+      - name: Extraire les captures
+        if: always()
+        run: cd ios && xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/captures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures
+          path: ios/build/captures

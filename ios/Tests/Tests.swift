@@ -1,0 +1,52 @@
+import XCTest
+
+final class Tests: XCTestCase {
+    private func photo(_ nom: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = nom
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    func testJouerReglerRelancer() {
+        let app = XCUIApplication()
+        app.launch()
+        let web = app.webViews.firstMatch
+        XCTAssertTrue(web.waitForExistence(timeout: 30))
+        let reglages = web.buttons["Réglages"]
+        XCTAssertTrue(reglages.waitForExistence(timeout: 30))
+        sleep(4)
+        photo("1-accueil")
+
+        // Couper la musique
+        reglages.tap()
+        let musique = web.switches["Musique"]
+        XCTAssertTrue(musique.waitForExistence(timeout: 10))
+        XCTAssertEqual(musique.value as? String, "1")
+        XCTAssertTrue(web.switches["Vibrations"].exists)
+        musique.tap()
+        sleep(1)
+        XCTAssertEqual(musique.value as? String, "0")
+        photo("2-reglages")
+        web.buttons["Fermer"].tap()
+        sleep(1)
+
+        // Jouer une partie jusqu'à la chute
+        let doigt = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+        doigt.press(forDuration: 0.7)
+        photo("3-jeu")
+        XCTAssertTrue(web.buttons["Rejouer"].waitForExistence(timeout: 20))
+        sleep(1)
+        photo("4-fin")
+
+        // Relancer : le réglage doit être gardé
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(reglages.waitForExistence(timeout: 30))
+        sleep(4)
+        reglages.tap()
+        XCTAssertTrue(musique.waitForExistence(timeout: 10))
+        XCTAssertEqual(musique.value as? String, "0")
+        photo("5-relance")
+    }
+}

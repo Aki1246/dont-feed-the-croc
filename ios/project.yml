@@ -1,0 +1,49 @@
+name: DontFeedTheCroc
+options:
+  bundleIdPrefix: com.aki1246
+  deploymentTarget: {iOS: "16.0"}
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  DontFeedTheCroc:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [Jeu]
+      - path: App/Jeu
+        type: folder
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: "Don't Feed"
+        CFBundleDevelopmentRegion: fr
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.arcade-games
+        UILaunchScreen: {UIColorName: Fond}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aki1246.dontfeedthecroc
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  Tests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{target: DontFeedTheCroc}]
+    settings:
+      base: {GENERATE_INFOPLIST_FILE: YES}
+schemes:
+  DontFeedTheCroc:
+    build: {targets: {DontFeedTheCroc: all, Tests: [test]}}
+    test: {targets: [Tests]}
+    archive: {config: Release}
