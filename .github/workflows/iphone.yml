@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   fabriquer:
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -39,7 +39,7 @@ jobs:
           xcodebuild build -project DontFeedTheCroc.xcodeproj -scheme DontFeedTheCroc -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO -quiet
           ls /tmp/dd/Build/Products/*/DontFeedTheCroc.app /tmp/dd/Build/Products/*/DontFeedTheCroc.app/Jeu
   tester:
-    runs-on: macos-26-intel
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
