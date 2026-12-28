@@ -34,6 +34,7 @@ struct Ecran: UIViewRepresentable {
         c.userContentController.addUserScript(Pont.sauvegarde())
         let v = WKWebView(frame: .zero, configuration: c)
         v.navigationDelegate = context.coordinator
+        context.coordinator.vue = v
         v.isOpaque = false
         v.backgroundColor = UIColor(named: "Fond")
         v.scrollView.isScrollEnabled = false
@@ -53,6 +54,29 @@ final class Pont: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     private let moyen = UIImpactFeedbackGenerator(style: .medium)
     private let fort = UIImpactFeedbackGenerator(style: .heavy)
     private let annonce = UINotificationFeedbackGenerator()
+    private let doux = UISelectionFeedbackGenerator()
+    weak var vue: WKWebView?
+
+    override init() {
+        super.init()
+        // Moteur prêt d'avance : la première vibration arrive sans retard.
+        [leger, moyen, fort].forEach { $0.prepare() }
+        doux.prepare()
+    }
+
+    private func frapper(_ g: UIImpactFeedbackGenerator) {
+        g.impactOccurred()
+        g.prepare()
+    }
+
+    /// Ouvre la feuille de partage du téléphone.
+    private func partager(_ texte: String) {
+        guard let vue, let ecran = vue.window?.rootViewController, ecran.presentedViewController == nil else { return }
+        let f = UIActivityViewController(activityItems: [texte], applicationActivities: nil)
+        f.popoverPresentationController?.sourceView = vue
+        f.popoverPresentationController?.sourceRect = CGRect(x: vue.bounds.midX, y: vue.bounds.midY, width: 1, height: 1)
+        ecran.present(f, animated: true)
+    }
 
     static func sauvegarde() -> WKUserScript {
         let texte = UserDefaults.standard.string(forKey: cle) ?? "null"
@@ -63,10 +87,14 @@ final class Pont: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
         guard let d = m.body as? [String: Any] else { return }
         if let s = d["save"] as? String { UserDefaults.standard.set(s, forKey: Self.cle) }
+        if let t = d["share"] as? String { partager(t) }
         switch d["buzz"] as? String {
-        case "light": leger.impactOccurred()
-        case "medium": moyen.impactOccurred()
-        case "heavy": fort.impactOccurred()
+        case "tick":
+            doux.selectionChanged()
+            doux.prepare()
+        case "light": frapper(leger)
+        case "medium": frapper(moyen)
+        case "heavy": frapper(fort)
         case "success": annonce.notificationOccurred(.success)
         default: break
         }

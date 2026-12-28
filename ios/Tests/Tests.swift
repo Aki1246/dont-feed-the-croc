@@ -61,6 +61,11 @@ final class Tests: XCTestCase {
         XCTAssertEqual(nom.value as? String, "Lea")
         XCTAssertTrue(web.buttons["Rejouer"].exists)
 
+        // Partager : la feuille du téléphone s'ouvre
+        toucher(web.buttons["Partager mon score"])
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 60))
+        photo("4c-partage")
+
         // Relancer : le réglage doit être gardé
         app.terminate()
         app.launch()
