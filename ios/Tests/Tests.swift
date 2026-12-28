@@ -70,7 +70,14 @@ final class Tests: XCTestCase {
         app.terminate()
         app.launch()
         XCTAssertTrue(reglages.waitForExistence(timeout: 30))
-        sleep(4)
+
+        // Après une première partie, le cadeau du jour s'ouvre
+        let merci = web.buttons["Merci !"]
+        XCTAssertTrue(merci.waitForExistence(timeout: 40))
+        sleep(1)
+        photo("5a-cadeau")
+        toucher(merci)
+        sleep(1)
         toucher(reglages)
         XCTAssertTrue(musique.waitForExistence(timeout: 40))
         XCTAssertEqual(musique.value as? String, "0")
