@@ -54,7 +54,7 @@ button.go{background:var(--pink);color:#fff;font-size:20px;width:100%;min-height
 .card .num{font-size:72px;color:var(--pink)}
 .card p{margin:4px 0}
 .card .mis{background:#d8f0d2;text-align:left;margin:14px 0}
-.two{display:flex;gap:10px;margin-top:10px}.two button{flex:1;padding:8px;background:#d8f0d2}
+.two{display:flex;gap:10px;margin-top:10px}.two button{flex:1;padding:8px;background:#d8f0d2;min-width:0}.rep{display:flex;gap:10px}.rep .go{flex:1;width:auto;min-width:0}#shr{flex:0 0 56px;display:grid;place-items:center;padding:8px 0;background:#d8f0d2;border-radius:20px}
 #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;gap:10px;margin:14px 0}
 #grid button{background:#d8f0d2;padding:6px 6px 10px}#grid button.on{background:#8fdc8a;box-shadow:inset 0 0 0 4px var(--ink)}
 #grid canvas{width:96px;height:84px;display:block;margin:auto}#grid small{display:block;font-size:14px;font-weight:700}
@@ -68,7 +68,7 @@ button{transition:transform .09s}button:active{transform:scale(.93)}
 /* petit écran droit : la carte de fin reste sous les boutons du haut */
 @media(max-height:720px) and (orientation:portrait){#over{padding-top:calc(12px + 56px*var(--u) + var(--st))}#over .card{padding-top:12px;padding-bottom:14px}#over .num{font-size:52px;line-height:1}#over .mis{margin:8px 0}#over .nm{margin-top:4px}}
 @media(max-height:480px){#hud{left:calc(16px + var(--sl))}#snd{right:calc(16px + var(--sr))}#rkB{right:calc(72px + var(--sr))}#home{padding-top:14px;padding-bottom:calc(10px + var(--sb))}#home h1{font-size:min(44px,5vw)}#home h1 span{display:inline-block;margin:0 5px}#home p{max-width:none;margin-top:6px;font-size:14px;padding:6px 14px}#home #inst{margin-top:6px}#score{font-size:44px}
-.wrap{padding-top:10px;padding-bottom:calc(10px + max(var(--sb),var(--kb,0px)))}.wrap .card{max-width:680px;padding:12px 16px}.card h2{font-size:24px}.card .num{font-size:44px}.card .mis,#grid{margin:8px 0}button.go{min-height:48px}#grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#grid canvas{width:80px;height:70px}#grid button{font-size:min(16px,2.3vw);padding:6px 3px 8px}
+.wrap{padding-top:10px;padding-bottom:calc(10px + max(var(--sb),var(--kb,0px)))}.wrap .card{max-width:680px;padding:12px 16px}.card h2{font-size:24px}.card .num{font-size:44px}.card .mis,#grid{margin:8px 0}button.go{min-height:48px}#over h2{font-size:20px;white-space:nowrap}#over .num{font-size:34px;line-height:1}#over .nm{min-height:40px;margin-top:4px}#grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#grid canvas{width:80px;height:70px}#grid button{font-size:min(16px,2.3vw);padding:6px 3px 8px}
 #set .bd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#set .sw{margin:0;padding:8px 12px;font-size:16px;min-height:54px}#mis1{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#mis1 .m:nth-child(2){border-top:0}
 #over .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto;gap:6px 16px;align-content:center;align-items:center}#over .mis{grid-column:2;grid-row:1/3;margin:0;max-height:100%}#over .act{grid-column:1;grid-row:2}}
 </style></head><body>
@@ -78,7 +78,7 @@ button{transition:transform .09s}button:active{transform:scale(.93)}
 <button id="rkB"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5c0 3 1.2 4.600 3.800 5M17 6h3.500c0 3-1.200 4.600-3.800 5M12 15v4M8 20h8"/></svg></button>
 <div id="home"><h1 aria-label="Don't Feed the Croc"><span>Don't Feed</span><span>the Croc</span></h1><p id="how" data-t="how"></p><button id="inst" hidden><img src="icon-180.png" alt="" width="34" height="34"><span data-t="inst"></span></button>
 <div id="foot"><button id="misB"></button><button id="shopB" data-t="frogs"></button></div></div>
-<div class="wrap" id="over" hidden><div class="card"><div class="res"><h2 id="ot"></h2><div class="num" id="os"></div><p id="ob"></p><p id="pl"></p><input id="nm" class="nm" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="done"></div><div class="mis bd" id="mis2"></div><div class="act"><button class="go" id="again" data-t="again"></button><div class="two"><button id="shopO" data-t="frogs"></button><button id="rkO" data-t="rank"></button></div></div></div></div>
+<div class="wrap" id="over" hidden><div class="card"><div class="res"><h2 id="ot"></h2><div class="num" id="os"></div><p id="ob"></p><p id="pl"></p><input id="nm" class="nm" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="words" enterkeyhint="done"></div><div class="mis bd" id="mis2"></div><div class="act"><div class="rep"><button class="go" id="again" data-t="again"></button><button id="shr"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M6 11.500H5V21h14v-9.500h-1"/></svg></button></div><div class="two"><button id="shopO" data-t="frogs"></button><button id="rkO" data-t="rank"></button></div></div></div></div>
 <div class="wrap" id="shop" hidden><div class="card"><h2 data-t="frogs"></h2><p id="sf"></p><div id="grid" class="bd"></div><button class="go" id="close" data-t="back"></button></div></div>
 <div class="wrap" id="mp" hidden><div class="card"><h2 data-t="mis"></h2><div class="mis bd" id="mis1"></div><button class="go" id="misX" data-t="close"></button></div></div>
 <div class="wrap" id="set" hidden><div class="card"><h2 data-t="set"></h2><div class="bd">
@@ -87,7 +87,7 @@ button{transition:transform .09s}button:active{transform:scale(.93)}
 <button class="sw" id="swV" role="switch" hidden><span><span data-t="vib"></span><small id="vibN" hidden></small></span><i></i></button>
 <label class="sw"><span data-t="lang"></span><select id="lng"></select></label>
 <button class="sw" id="lawB"><span data-t="law"></span><span aria-hidden="true">›</span></button></div>
-<button class="go" id="setX" data-t="close"></button><p id="ver">Version 16.4</p></div></div>
+<button class="go" id="setX" data-t="close"></button><p id="ver">Version 16.5</p></div></div>
 <div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="" width="96" height="96"><h2 data-t="inst2"></h2>
 <div class="bd"><ol id="stp"></ol><p id="alt"></p></div><button class="go" id="instX" data-t="close"></button></div></div>
 <div class="wrap" id="rk" hidden><div class="card"><h2 data-t="rank"></h2><p id="rkN"></p><ol class="mis bd" id="rkL"></ol><button class="go" id="rkX" data-t="close"></button></div></div>
@@ -109,6 +109,9 @@ const WORDS={
 "how":["Garde le doigt appuyé pour t'accrocher. Lâche pour t'envoler.", "Hold your finger down to hang on. Let go to fly.", "Halte den Finger gedrückt, um dich festzuhalten. Lass los, um zu fliegen.", "Tieni premuto il dito per agganciarti. Lascia per volare.", "Mantén el dedo pulsado para engancharte. Suelta para volar.", "Держи палец на экране, чтобы зацепиться. Отпусти, чтобы лететь."],
 "misn":["Missions : # réussies", "Missions: # done", "Missionen: # geschafft", "Missioni: # riuscite", "Misiones: # logradas", "Задания: готово #"],
 "frogs":["Grenouilles", "Frogs", "Frösche", "Rane", "Ranas", "Лягушки"],
+"share":["Partager mon score", "Share my score", "Ergebnis teilen", "Condividi il punteggio", "Compartir mi puntuación", "Поделиться результатом"],
+"shareT":["J'ai fait # à Don't Feed the Croc ! Tu fais mieux ?", "I scored # in Don't Feed the Croc! Can you beat me?", "Ich habe # Punkte bei Don't Feed the Croc! Schaffst du mehr?", "Ho fatto # a Don't Feed the Croc! Sai fare di meglio?", "¡He hecho # en Don't Feed the Croc! ¿Me superas?", "Мой результат в Don't Feed the Croc: #! Побьёшь?"],
+"copied":["Lien copié", "Link copied", "Link kopiert", "Link copiato", "Enlace copiado", "Ссылка скопирована"],
 "again":["Rejouer", "Play again", "Nochmal", "Rigioca", "Jugar otra vez", "Ещё раз"],
 "have":["Tes mouches : #", "Your flies: #", "Deine Fliegen: #", "Le tue mosche: #", "Tus moscas: #", "Твои мухи: #"],
 "back":["Retour", "Back", "Zurück", "Indietro", "Volver", "Назад"],
@@ -219,10 +222,10 @@ try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
 const app=window.webkit?.messageHandlers?.croc;
 if(app)try{load(JSON.parse(window.crocSave||'null'))}catch{}
 const store=()=>{const j=JSON.stringify(save);try{localStorage.setItem(KEY,j)}catch{}app?.postMessage({save:j})};
-const VIB={light:12,medium:22,heavy:45,success:[15,50,25]},iosWeb=!app&&/iPhone/.test(navigator.userAgent),canVib=!!app||iosWeb||!!navigator.vibrate&&matchMedia('(pointer:coarse)').matches;
+const VIB={tick:8,light:12,medium:22,heavy:45,success:[15,50,25]},iosWeb=!app&&/iPhone/.test(navigator.userAgent),canVib=!!app||iosWeb||!!navigator.vibrate&&matchMedia('(pointer:coarse)').matches;
 let tic=null;
 if(iosWeb){tic=document.createElement('label');tic.setAttribute('aria-hidden','true');tic.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';tic.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(tic)}
-const buzz=k=>{if(!save.vib||!canVib)return;if(app)app.postMessage({buzz:k});else if(tic)tic.click();else try{navigator.vibrate(VIB[k])}catch{}};
+const buzz=k=>{if(!save.vib||!canVib)return;if(app)app.postMessage({buzz:k});else if(tic){if(k!=='tick')tic.click()}else try{navigator.vibrate(VIB[k])}catch{}};
 
 /* ---------- réglages ---------- */
 const WATER=880,G=1350,BITE=.72,VMAX=800;
@@ -329,6 +332,7 @@ const snd={
   start(){croak(150,.13,.5);croak(190,.2,.6,.15)},
   stick(){air(900,3800,.07,.3,0,'bandpass',1.6,.004);wood(note(392,score),.24,.045)},
   fly(){air(500,1900,.24,.26,0,'bandpass',1.1,.05);tone(240,520,.14,'sine',.07)},
+  miss(){air(700,1500,.06,.1,0,'bandpass',1.4,.004)},
   perf(){const i=max(0,min(7,streak-1));wood(note(784,i),.2);wood(note(784,i)*1.5,.17,.07);tone(note(1568,i),note(1568,i),.5,'sine',.035,.1)},
   eat(){const n=note(620,run.flies);tone(n,n*1.7,.07,'sine',.2);tone(n*1.2,n*.6,.08,'triangle',.12,.06)},
   shield(){for(let i=0;i<4;i++)tone(note(523,i*2%8),note(523,i*2%8)*1.02,.3,'sine',.1,i*.06);air(2000,6000,.4,.06)},
@@ -389,10 +393,14 @@ function letGo(boost=1){
   const v=fr.v*boost*(ok?1.07:1);fr.vx=cos(fr.th)*v;fr.vy=-sin(fr.th)*v-(fr.v>0?70:0);fr.sq=1;mode='fly';snd.fly();
 }
 function press(){
-  if(paused){paused=false;$('pause').hidden=true;return}
+  /* le doigt qui relance après une pause tient déjà : la grenouille ne tombe pas */
+  if(paused){paused=false;$('pause').hidden=true}
+  const air=mode==='fly';
   if(mode==='idle'){if(!$('home').hidden){say(tx('go'),fr.x+90,470,1);texts[texts.length-1].t=.55} /* court : laisse la place à « Parfait » */
   intro=9;mode='fly';burst(0,640,10,'#fff',220,80);fr.vx=230;fr.vy=-560;fr.sq=1;$('home').classList.add('bye');document.body.classList.add('seen');setTimeout(()=>{if(mode!=='idle')$('home').hidden=true},230);$('score').hidden=false;$('score').textContent=0;$('snd').hidden=true;snd.start();snd.fly()}
   hold=true;armed=true;
+  /* réponse immédiate : la langue part au toucher, sans attendre l'image suivante */
+  if(air&&!fr.stun){const f=target();if(f)stick(f);else{fr.lick=.2;snd.miss()}}
 }
 function lift(){hold=false;armed=false;if(mode==='hang')letGo()}
 function pop(){fr.shield=false;fr.safe=.8;fr.sq=1;burst(fr.x,fr.y,16,'#c9f6ff',320);snd.pad()}
@@ -410,7 +418,7 @@ function step(dt){
   for(const p of parts){p.t-=dt;p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}parts=parts.filter(p=>p.t>0);
   for(const x of texts)x.t+=dt;texts=texts.filter(x=>x.t<1.3);
   if(touch){touch.t+=dt;if(!touch.on&&touch.t>.3)touch=null}
-  fr.sq=max(0,fr.sq-dt*4);fr.blink-=dt;if(fr.blink<-.12)fr.blink=rnd(1.5,4);
+  fr.sq=max(0,fr.sq-dt*4);fr.lick=mode==='fly'?max(0,(fr.lick||0)-dt):0;fr.blink-=dt;if(fr.blink<-.12)fr.blink=rnd(1.5,4);
   if(mode==='fly'){
     fr.vy+=G*dt;fr.vx*=1-.05*dt;fr.x+=fr.vx*dt;fr.y+=fr.vy*dt;
     fr.rot+=((fr.stun?fr.rot+1:clamp(atan2(fr.vy,max(120,fr.vx))*.55,-.7,.7))-fr.rot)*min(1,dt*9);
@@ -420,6 +428,8 @@ function step(dt){
     if(fr.y>WATER+14)die();
   }else if(mode==='hang'){
     const f=fr.f;fr.tg+=dt;f.t+=dt;
+    /* le bon moment se sent aussi dans la main */
+    const ok=sweet();if(ok&&!fr.sw)buzz('tick');fr.sw=ok;
     fr.v+=(-G*sin(fr.th)+(fr.v>0?260:0))*dt;fr.v=clamp(fr.v,-VMAX,VMAX);
     const low=f.y+fr.L>WATER-80;fr.L=fr.L<105?min(105,fr.L+420*dt):max(105,fr.L-(low?260:55)*dt);
     fr.th+=fr.v/fr.L*dt;if(fr.th>PI)fr.th-=2*PI;if(fr.th<-PI)fr.th+=2*PI;
@@ -435,7 +445,7 @@ function step(dt){
   }
   if(mode==='fly'||mode==='hang'){
     if(tick++%30===0)check();
-    for(const b of flies)if(!b.got&&hypot(b.x-fr.x,b.y-fr.y)<52){b.got=1;gain(streak>4?2:1);snd.eat();burst(b.x,b.y,5,'#ffd23e',150)}
+    for(const b of flies)if(!b.got&&hypot(b.x-fr.x,b.y-fr.y)<52){b.got=1;gain(streak>4?2:1);snd.eat();buzz('tick');burst(b.x,b.y,5,'#ffd23e',150)}
     fr.safe=max(0,fr.safe-dt);
     for(const b of bubbles)if(!b.got&&!fr.shield&&hypot(b.x-fr.x,b.y-fr.y)<62){b.got=1;fr.shield=true;snd.shield();say(tx('bubble'),b.x,b.y-50)}
     if(!fr.stun&&!fr.safe)for(const w of wasps)if(hypot(w.x-fr.x,w.y-fr.y)<40){if(fr.shield){pop();break}if(mode==='hang'){fr.f.used=true;fr.f=null}mode='fly';fr.stun=true;fr.vx*=.3;fr.vy=-320;snd.hit();buzz('heavy');shake=calm?0:10;say(tx('ouch'),fr.x,fr.y-60,1);break}
@@ -584,10 +594,11 @@ function draw(){
     const f=fr.f,k=SKINS[save.skin]||SKINS[0];
     if(f){const m=.72,ca=cos(fr.rot),sa=sin(fr.rot),mx=fr.x+16*ca-2*sa,my=fr.y+16*sa+2*ca,q=min(1,fr.tg/.06),ex=mx+(f.x-mx)*q,ey=my+(f.y-my)*q;
       for(const [c,w] of sweet()?[['#b37400',12],['#ffd23e',8]]:[['#b3174f',11],['#ff6f9c',7]]){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(mx,my);g.quadraticCurveTo((mx+ex)/2-fr.v*.02*m,(my+ey)/2,ex,ey);g.stroke()}g.fillStyle='#b3174f';el(ex,ey,12,12);g.fillStyle='#ff6f9c';el(ex-1,ey-1,9.5,9.5)}
+    if(fr.lick>0&&mode==='fly'){const q=sin(fr.lick/.2*PI)*74,mx=fr.x+16,my=fr.y+2,ex=mx+q*.72,ey=my-q*.7;for(const [c,w] of [['#b3174f',11],['#ff6f9c',7]]){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(mx,my);g.lineTo(ex,ey);g.stroke()}g.fillStyle='#ff6f9c';el(ex,ey,9,9)}
     if(po.lick){const ex=20+98*po.lick,ey=618-58*po.lick;for(const [c,w] of [['#b3174f',11],['#ff6f9c',7]]){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(18,618);g.lineTo(ex,ey);g.stroke()}g.fillStyle='#ff6f9c';el(ex,ey,9,9)}
     const a=tg||f,ex=a?clamp((a.x-fr.x)/120,-1,1):.6,ey=a?clamp((a.y-fr.y)/160,-1,1):.3,b=mode==='idle'&&!calm?sin(t*3)*.03:0;
     g.save();g.translate(fr.x,(mode==='idle'?fr.y-4:fr.y)+po.y+max(0,po.q)*24);g.rotate(fr.rot);g.scale(1.12*(1+fr.sq*.16-b+po.q),1.12*(1-fr.sq*.14+b-po.q));
-    frog(g,k,{leg:mode==='idle'?(po.y<-4?.9:0):mode==='hang'?.55:fr.vy<200?1:.4,open:!!f||fr.stun||po.lick>0||intro<LAND,ex,ey,shut:fr.blink<0,ko:fr.stun||mode==='dead'});g.restore();if(fr.shield)bubble(fr.x,fr.y,48+sin(t*4)*1.5);
+    frog(g,k,{leg:mode==='idle'?(po.y<-4?.9:0):mode==='hang'?.55:fr.vy<200?1:.4,open:!!f||fr.stun||fr.lick>0||po.lick>0||intro<LAND,ex,ey,shut:fr.blink<0,ko:fr.stun||mode==='dead'});g.restore();if(fr.shield)bubble(fr.x,fr.y,48+sin(t*4)*1.5);
   }
   if(jaw){water();for(const p of pads)drawPad(p)}
   if(mode==='dead')for(let k=0;k<3;k++){const q=deadT*1.1-k*.16;if(q<=0||q>1)continue;g.strokeStyle='#ffffff';g.globalAlpha=(1-q)*.8;g.lineWidth=4;g.beginPath();g.ellipse(fr.x,WATER+12,30+q*150,6+q*20,0,0,7);g.stroke();g.globalAlpha=1}
@@ -681,7 +692,7 @@ $('inst').hidden=!!app||alone||!document.querySelector('link[rel=manifest]');
 function speak(){
   const w=save.lang||(navigator.language||'').slice(0,2).toLowerCase(),i=LANGS.findIndex(l=>l[0]===w);li=i<0?1:i;document.documentElement.lang=LANGS[li][0];
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=tx(e.dataset.t);
-  $('snd').setAttribute('aria-label',tx('set'));$('rkB').setAttribute('aria-label',tx('rank'));$('nm').placeholder=tx('name');$('nm').setAttribute('aria-label',tx('name'));cv.setAttribute('aria-label',tx('scene'));$('lng').value=LANGS[li][0];$('misB').textContent=tx('misn',save.mis);
+  $('snd').setAttribute('aria-label',tx('set'));$('rkB').setAttribute('aria-label',tx('rank'));$('shr').setAttribute('aria-label',tx('share'));$('nm').placeholder=tx('name');$('nm').setAttribute('aria-label',tx('name'));cv.setAttribute('aria-label',tx('scene'));$('lng').value=LANGS[li][0];$('misB').textContent=tx('misn',save.mis);
   $('stp').innerHTML=(ios?['i1','i2','i3']:['a1','a2']).map(k=>`<li>${tx(k)}</li>`).join('');$('alt').textContent=ios?tx('i4'):'';
 }
 $('lng').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
@@ -691,6 +702,9 @@ $('inst').onclick=()=>{wake();snd.tap();if(ask){ask.prompt();ask=null}else $('ho
 $('instX').onclick=()=>{$('how2').hidden=true};$('how2').onclick=e=>{if(e.target===$('how2'))$('how2').hidden=true};
 $('snd').onclick=()=>{wake();snd.tap();sw();$('set').hidden=false};
 const SITE='https://aki1246.github.io/dont-feed-the-croc/';
+/* partager : la feuille du téléphone, sinon le texte est copié */
+$('shr').onclick=async()=>{wake();snd.tap();const text=tx('shareT',score);if(app){app.postMessage({share:text+' '+SITE});return}
+  try{if(navigator.share){await navigator.share({text,url:SITE});return}await navigator.clipboard.writeText(text+' '+SITE);$('pl').textContent=tx('copied');$('pl').hidden=false}catch{}};
 $('lawB').onclick=()=>{wake();snd.tap();const l=LANGS[li][0];$('lawT').innerHTML=`<p>${tx('l1')}</p><p>${tx('l2')}</p><a href="${SITE}privacy.html?lang=${l}">${tx('l3')}</a><br><a href="${SITE}support.html?lang=${l}">${tx('l4')}</a><p>${tx('l5')} : Nunito © 2014 The Nunito Project Authors. Titan One © 2011 Rodrigo Fuenzalida. SIL Open Font License 1.1.</p>`;$('law').hidden=false};
 $('lawX').onclick=()=>{snd.tap();$('law').hidden=true};$('law').onclick=e=>{if(e.target===$('law'))$('law').hidden=true};
 $('setX').onclick=()=>{snd.tap();$('set').hidden=true};
