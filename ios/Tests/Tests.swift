@@ -50,8 +50,11 @@ final class Tests: XCTestCase {
         sleep(1)
         photo("4-fin")
 
-        // Écrire son nom avec le clavier de l'iPhone, sans relancer la partie
-        let nom = web.textFields["Ton nom"]
+        // Écrire son nom dans le classement avec le clavier de l'iPhone
+        // (à la fin d'une partie, le nom n'est demandé qu'à partir de la 3e partie ou de 5 fleurs)
+        toucher(web.buttons["Classement"].firstMatch)
+        sleep(1)
+        let nom = web.textFields.firstMatch
         XCTAssertTrue(nom.waitForExistence(timeout: 40))
         toucher(nom)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 40))
@@ -59,6 +62,8 @@ final class Tests: XCTestCase {
         app.typeText("Lea")
         sleep(1)
         XCTAssertEqual(nom.value as? String, "Lea")
+        toucher(web.buttons["Fermer"])
+        sleep(1)
         XCTAssertTrue(web.buttons["Rejouer"].exists)
 
         // Partager : la feuille du téléphone s'ouvre
