@@ -29,7 +29,7 @@ html[lang=ru] h2,html[lang=ru] .num{font-family:Nunito,sans-serif;font-weight:90
 .sw[aria-checked=true] i{background:var(--pink)}.sw[aria-checked=true] i::after{transform:translateX(24px)}
 #home{position:fixed;left:0;right:0;top:0;height:var(--h,100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;text-align:center;padding:calc(64px*var(--u) + var(--st)) 20px calc(18px + var(--sb))}
 #home h1{font-size:clamp(44px,14.5vw,84px);line-height:.95;color:#fff;text-shadow:0 4px 0 var(--pink),0 9px 0 #0c3b3a55}
-body.veil #home *{animation-play-state:paused}#home h1 span{display:block;white-space:nowrap}#home h1 b{display:inline-block;font-weight:400;animation:drop .6s cubic-bezier(.2,1.5,.4,1) calc(1.25s + var(--i)*.045s) backwards,sway 2.6s ease-in-out calc(2.6s + var(--i)*.12s) infinite}
+body.novice #foot,body.novice #rkB,body.novice #inst{visibility:hidden}body.veil #home *{animation-play-state:paused}#home h1 span{display:block;white-space:nowrap}#home h1 b{display:inline-block;font-weight:400;animation:drop .6s cubic-bezier(.2,1.5,.4,1) calc(1.25s + var(--i)*.045s) backwards,sway 2.6s ease-in-out calc(2.6s + var(--i)*.12s) infinite}
 #how{animation:pop .4s cubic-bezier(.2,1.5,.4,1) 2.05s backwards}#foot{animation:rise .5s cubic-bezier(.2,1.3,.4,1) 1.9s backwards}#flies,#snd,#rkB{animation:fall .45s cubic-bezier(.2,1.3,.4,1) 1.7s backwards}
 #home.fast h1 b{animation-delay:calc(var(--i)*.02s),calc(1s + var(--i)*.12s)}#home.fast #how,#home.fast #foot{animation-delay:.1s}
 .seen #flies,.seen #snd,.seen #rkB{animation:none!important}
@@ -86,8 +86,8 @@ button{transition:transform .09s}button:active{transform:scale(.93)}
 <button class="sw" id="swM" role="switch"><span data-t="mus"></span><i></i></button>
 <button class="sw" id="swV" role="switch" hidden><span><span data-t="vib"></span><small id="vibN" hidden></small></span><i></i></button>
 <label class="sw"><span data-t="lang"></span><select id="lng"></select></label>
-<button class="sw" id="lawB"><span data-t="law"></span><span aria-hidden="true">›</span></button></div>
-<button class="go" id="setX" data-t="close"></button><p id="ver">Version 17.1</p></div></div>
+<button class="sw" id="lawB"><span data-t="law"></span><span aria-hidden="true">›</span></button><p data-t="how" style="margin-bottom:14px"></p></div>
+<button class="go" id="setX" data-t="close"></button><p id="ver">Version 17.2</p></div></div>
 <div class="wrap" id="how2" hidden><div class="card"><img src="icon-180.png" alt="" width="96" height="96"><h2 data-t="inst2"></h2>
 <div class="bd"><ol id="stp"></ol><p id="alt"></p></div><button class="go" id="instX" data-t="close"></button></div></div>
 <div class="wrap" id="rk" hidden><div class="card"><h2 data-t="rank"></h2><p id="rkN"></p><ol class="mis bd" id="rkL"></ol><button class="go" id="rkX" data-t="close"></button></div></div>
@@ -113,6 +113,7 @@ const WORDS={
 "gift":["Cadeau du jour", "Daily gift", "Geschenk des Tages", "Regalo del giorno", "Regalo del día", "Подарок дня"],
 "giftn":["mouches pour toi. Demain : +#", "flies for you. Tomorrow: +#", "Fliegen für dich. Morgen: +#", "mosche per te. Domani: +#", "moscas para ti. Mañana: +#", "Мухи для тебя. Завтра: +#"],
 "thx":["Merci !", "Thanks!", "Danke!", "Grazie!", "¡Gracias!", "Спасибо!"],
+"good":["Bravo, tu sais jouer !", "You've got it!", "Super, du kannst es!", "Bravo, sai giocare!", "¡Bien, ya sabes jugar!", "Молодец, получается!"],
 "gold":["Mouche dorée ! +5", "Golden fly! +5", "Goldene Fliege! +5", "Mosca d'oro! +5", "¡Mosca dorada! +5", "Золотая муха! +5"],
 "nextf":["Prochaine grenouille : #", "Next frog: #", "Nächster Frosch: #", "Prossima rana: #", "Próxima rana: #", "Следующая лягушка: #"],
 "ready":["# t'attend !", "# is ready!", "# wartet auf dich!", "# ti aspetta!", "¡# te espera!", "# уже ждёт!"],
@@ -302,6 +303,7 @@ function reset(){
   run={perf:0,ser:0,save:0,runs:1,told:{},flies:0,pads:0,skip:0,score:0};stageBest=save.best;
   while(F.length<8)gen();
   fr={x:0,y:620,vx:0,vy:0,rot:0,sq:0,f:null,L:0,th:0,v:0,tg:0,shield:false,safe:0,stun:false,blink:2};
+  if(save.runs<2)fr.shield=true; /* deux premières parties : une bulle pardonne la première chute */
   croc={x:-60,y:0,jaw:0,snap:0};idle=0;mode='idle';armed=false;
 }
 
@@ -388,6 +390,7 @@ function stick(f){
   fr.v=clamp(max(hypot(fr.vx,fr.vy)*.98,430),0,VMAX);mode='hang';armed=false;
   if(f.i>score){
     const sk=f.i-score-1,avant=score;score=f.i;run.score=score;
+    if(!save.runs&&avant<3&&score>=3){say(tx('good'),f.x,f.y-150,1);snd.win();buzz('success');burst(f.x,f.y,26,'#ffd23e',420)}
     if(sk>0&&score>1){run.skip+=sk;gain(1);say(tx('sjump'),f.x,f.y-70,1)}
     $('score').textContent=score;bump('score');
     const df=save.defi;if(df&&!run.defi&&score>df[0]){run.defi=1;say(tx('chwin'),f.x,f.y-150,1);snd.win();buzz('success');burst(f.x,f.y,26,'#ff6f9c',420)}
@@ -656,27 +659,29 @@ const list=()=>slots().map(q=>{const [k,n]=mission(q.i);return row(k,n,q.p,rewar
 function finish(){
   let html='',won=0;
   if(save.day!==today()){const [k,n]=daily();if(run[k]>=n){save.day=today();won+=DAYR;html+=dayRow(n)}}
-  for(const q of slots()){const [k,n]=mission(q.i),p=got(k,q.p),ok=p>=n;html+=row(k,n,p,reward(q.i),ok);if(ok){won+=reward(q.i);save.mis++;q.i=save.next++;q.p=0}else if(k[0]==='t')q.p=p}
+  let vu=0;for(const q of slots()){const [k,n]=mission(q.i),p=got(k,q.p),ok=p>=n;if(ok||save.runs>1||!vu++)html+=row(k,n,p,reward(q.i),ok);if(ok){won+=reward(q.i);save.mis++;q.i=save.next++;q.p=0}else if(k[0]==='t')q.p=p}
   save.flies+=won;$('fl').textContent=save.flies;const done=won>0;
-  const nx=SKINS.map((k,i)=>i).filter(i=>!save.own.includes(i)).sort((a,b)=>SKINS[a].c-SKINS[b].c)[0];
+  const nx=nextFrog();
   if(nx!==undefined){const c=SKINS[nx].c,ok=save.flies>=c;html=`<div class="m${ok?' ok':''}"><b>${tx(ok?'ready':'nextf',tx('n'+nx))}</b><span></span><div class="bar"><i style="width:${min(1,save.flies/c)*100}%"></i></div><small>${min(save.flies,c)} / ${c}</small></div>`+html}
   if(run.defi)save.defi=null;
   store();const rec=score>stageBest;
   $('ot').textContent=run.defi?tx('chwin'):rec&&score>0?tx('newrec'):score>=stageBest-3&&stageBest>4?tx('almost'):tx('eaten');
   $('os').textContent=score;$('ob').textContent=[...rec?[]:[tx('rec',save.best)],tx('fl',run.flies),tx('pf',run.perf)].join('. ');
   $('mis2').innerHTML=(done?`<p class="won">${tx('won',won)}</p>`:'')+html;if(done||rec&&score>0){snd.win();buzz('success')}
-  $('pl').textContent=lastTop?tx('place',top10().indexOf(lastTop)+1):'';$('pl').hidden=!lastTop;$('nm').hidden=!lastTop;$('nm').value=lastTop?.[2]||'';
-  $('score').hidden=true;$('over').hidden=false;$('snd').hidden=false;overAt=performance.now();
+  const nom=lastTop&&(save.runs>2||score>4);$('pl').textContent=nom?(lastTop[2]?lastTop[2]+' : ':'')+tx('place',top10().indexOf(lastTop)+1):'';$('pl').hidden=!nom;$('nm').hidden=!nom;$('nm').value=lastTop?.[2]||'';
+  $('score').hidden=true;$('over').hidden=false;hello();$('snd').hidden=false;overAt=performance.now();
 }
 /* un ami envoie son score dans le lien (#defi=47&de=Léa) : rien ne passe par un serveur */
 function invite(){const q=new URLSearchParams(location.hash.slice(1)),n=+q.get('defi');if(!(n>0&&n<1e5))return;save.defi=[floor(n),(q.get('de')||'').trim().slice(0,12)];store();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
-const hello=()=>{const d=save.defi;$('how').textContent=d?(d[1]?tx('chby',d[1])+' ':'')+tx('chgo',d[0]):tx('how')};
+const nextFrog=()=>SKINS.map((k,i)=>i).filter(i=>!save.own.includes(i)).sort((a,b)=>SKINS[a].c-SKINS[b].c)[0];
+const but=()=>{const n=nextFrog(),r=tx('rec',save.best);if(n===undefined)return r;const c=SKINS[n].c;return r+'. '+(save.flies>=c?tx('ready',tx('n'+n)):tx('nextf',tx('n'+n))+' ('+save.flies+' / '+c+')')};
+const hello=()=>{document.body.classList.toggle('novice',!save.runs);const d=save.defi;$('how').textContent=d?(d[1]?tx('chby',d[1])+' ':'')+tx('chgo',d[0]):save.runs<3?tx('how'):but()};
 addEventListener('hashchange',()=>{invite();hello()});
 /* cadeau du jour : il grandit à chaque visite, et rater un jour ne fait rien perdre */
 let giT=0;
 function gift(){if(!save.runs||save.gday===today()||mode!=='idle'||$('home').hidden||document.hidden||[...document.querySelectorAll('.wrap')].some(w=>!w.hidden))return;
   const n=min(6,2+(save.glv||0));save.gday=today();save.glv=min(4,(save.glv||0)+1);save.flies+=n;store();$('giN').textContent='+'+n;$('giT').textContent=tx('giftn',min(6,2+save.glv));$('gift').hidden=false;snd.win();buzz('success')}
-$('giX').onclick=()=>{wake();snd.tap();$('gift').hidden=true;$('fl').textContent=save.flies;bump('flies')};
+$('giX').onclick=()=>{wake();snd.tap();$('gift').hidden=true;$('fl').textContent=save.flies;bump('flies');hello()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(gift,500)});
 let seen=false,tick=0,overAt=0,from='home';
 function again(){reset();wipe=1;$('home').hidden=true;$('over').hidden=true;press();hold=false;armed=false}
